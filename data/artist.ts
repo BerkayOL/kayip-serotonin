@@ -2,12 +2,9 @@ import type { ArtistInfo } from '@/types';
 
 export const artist: ArtistInfo = {
   name: 'Kayıp Serotonin',
-  tagline: 'Yapay Zeka Müzik Projesi',
   // Confirmed biography — docs/CONTENT.md §7.
   description:
     'Kayıp Serotonin, Berkay Ay ve Halim Parlak tarafından kurulan bağımsız bir müzik projesidir. Teknoloji ve duygu arasındaki çizgide müzik üretiyoruz — insanların aşk acılarını eserlere dökmeye çalışan iki bireyiz. Duygusal bir iş ortaya koymak için çalışıyoruz.',
-  philosophy:
-    'Müzik, yapay zeka ile insan hislerinin kesiştiği yerde kaybolan duyguların peşine düşmektir.',
   members: ['Berkay Ay', 'Halim Parlak'],
   email: 'kayipserotonin@gmail.com',
   logo: '/images/logo.png',

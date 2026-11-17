@@ -4,7 +4,7 @@ import { toIsoDuration } from '@/lib/format';
 import { lyricsToPlainText } from '@/lib/lyrics';
 import { siteMetadata } from '@/lib/metadata';
 import { availablePlatformLinks } from '@/lib/platforms';
-import { hasTrackPages, listeningLinks, releasePath, trackPath } from '@/lib/releases';
+import { hasTrackPages, listeningLinks, releasePath, releaseSummary, trackPath } from '@/lib/releases';
 import type { Release, Track } from '@/types';
 
 export type SchemaNode = Record<string, unknown>;
@@ -81,7 +81,7 @@ export function albumSchema(release: Release): SchemaNode {
     name: release.title,
     url: absolute(releasePath(release)),
     image: absolute(release.artwork.src),
-    description: release.description,
+    description: releaseSummary(release),
     albumReleaseType: release.type === 'single' ? 'SingleRelease' : release.type === 'ep' ? 'EPRelease' : 'AlbumRelease',
     numTracks: release.tracks.length,
     byArtist: artistReference(),
@@ -119,6 +119,15 @@ export function breadcrumbSchema(items: readonly BreadcrumbItem[]): SchemaNode {
       item: absolute(item.path),
     })),
   };
+}
+
+/** Home › Müzik › release (› track). */
+export function releaseBreadcrumbs(release: Release, track?: Track): SchemaNode {
+  return breadcrumbSchema([
+    { name: 'Müzik', path: '/music' },
+    { name: release.title, path: releasePath(release) },
+    ...(track ? [{ name: track.title, path: trackPath(release, track) }] : []),
+  ]);
 }
 
 /** JSON for a <script type="application/ld+json">, safe to inline in HTML. */

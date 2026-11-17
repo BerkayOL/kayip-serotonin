@@ -8,6 +8,9 @@ export const releases: readonly Release[] = [yanEtkiler, sinirlariAstin];
 /** The release the home page is built around. */
 export const featuredRelease: Release = yanEtkiler;
 
+/** The project's first release. */
+export const firstSingle: Release = sinirlariAstin;
+
 export function getRelease(slug: string): Release | undefined {
   return releases.find((release) => release.slug === slug);
 }

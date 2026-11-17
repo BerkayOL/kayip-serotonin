@@ -14,7 +14,7 @@ export function PlayerProgress({ playableSeconds, trackTitle }: PlayerProgressPr
 
   return (
     <div className="flex items-center gap-3">
-      <span className="w-9 text-right font-mono text-[0.6875rem] tabular-nums text-ks-subtle" aria-hidden="true">
+      <span className="w-9 text-right text-[0.6875rem] tabular-nums text-ks-subtle" aria-hidden="true">
         {formatDuration(currentTime)}
       </span>
       <input
@@ -28,7 +28,7 @@ export function PlayerProgress({ playableSeconds, trackTitle }: PlayerProgressPr
         aria-valuetext={`${formatDurationLong(currentTime)} / ${formatDurationLong(playableSeconds)}`}
         className="ks-range flex-1"
       />
-      <span className="w-9 font-mono text-[0.6875rem] tabular-nums text-ks-subtle" aria-hidden="true">
+      <span className="w-9 text-[0.6875rem] tabular-nums text-ks-subtle" aria-hidden="true">
         {formatDuration(playableSeconds)}
       </span>
     </div>

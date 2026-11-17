@@ -1,4 +1,5 @@
-import { formatDuration, formatDurationLong, formatReleaseDate } from '@/lib/format';
+import { Duration } from '@/components/ui/Duration';
+import { formatReleaseDate } from '@/lib/format';
 import { hasTrackPages, releaseDurationSeconds, releaseTypeLabel } from '@/lib/releases';
 import type { Release } from '@/types';
 
@@ -17,10 +18,7 @@ export function ReleaseMeta({ release, className = '' }: { release: Release; cla
         </>
       )}
       <span aria-hidden="true">·</span>
-      <span>
-        <span aria-hidden="true" className="tabular-nums">{formatDuration(totalSeconds)}</span>
-        <span className="sr-only">{formatDurationLong(totalSeconds)}</span>
-      </span>
+      <Duration seconds={totalSeconds} />
       {release.releaseDate && (
         <>
           <span aria-hidden="true">·</span>

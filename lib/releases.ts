@@ -1,3 +1,4 @@
+import { BRAND_COLORS } from '@/lib/brand';
 import type { PlayableTrack, Release, ReleaseLinks, ReleaseType, Track } from '@/types';
 
 const RELEASE_TYPE_LABELS: Record<ReleaseType, string> = {
@@ -21,6 +22,14 @@ export function releasePath(release: Release): string {
 
 export function trackPath(release: Release, track: Track): string {
   return hasTrackPages(release) ? `${releasePath(release)}/${track.slug}` : releasePath(release);
+}
+
+/** Description plus the track titles, for meta descriptions and summaries. */
+export function releaseSummary(release: Release): string {
+  if (!hasTrackPages(release)) return release.description;
+  const titles = release.tracks.map((track) => track.title);
+  const list = `${titles.slice(0, -1).join(', ')} ve ${titles[titles.length - 1]}`;
+  return `${release.description} Parçalar: ${list}.`;
 }
 
 export function releaseDurationSeconds(release: Release): number {
@@ -71,10 +80,12 @@ export function toPlayableQueue(release: Release): PlayableTrack[] {
     .filter((playable): playable is PlayableTrack => playable !== null);
 }
 
-/** Mirrors --ks-accent-text in app/globals.css, for canvas and OG images. */
-const BRAND_ACCENT_TEXT = '#c47a70';
-
 /** Text accent for images drawn outside CSS (story cards, social previews). */
 export function accentTextFor(release: Release): string {
-  return release.theme?.accentText ?? BRAND_ACCENT_TEXT;
+  return release.theme?.accentText ?? BRAND_COLORS.accentText;
+}
+
+/** Static params for every track page (multi-track releases only). */
+export function trackStaticParams(all: readonly Release[]): { slug: string; track: string }[] {
+  return all.filter(hasTrackPages).flatMap((release) => release.tracks.map((track) => ({ slug: release.slug, track: track.slug })));
 }

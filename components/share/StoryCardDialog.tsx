@@ -56,7 +56,7 @@ export function StoryCardDialog({ content, fileName }: StoryCardDialogProps) {
 
   return (
     <>
-      <button type="button" onClick={open} className="ks-btn ks-btn-outline min-h-11">
+      <button type="button" onClick={open} className="ks-btn ks-btn-outline min-h-11 justify-center">
         Story kartı
       </button>
 

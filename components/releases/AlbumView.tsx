@@ -2,10 +2,10 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShareActions } from '@/components/share/ShareActions';
 import { EditorialSection } from '@/components/ui/EditorialSection';
-import { releasePath, toPlayableQueue } from '@/lib/releases';
-import { albumSchema, breadcrumbSchema } from '@/lib/structured-data';
+import { toPlayableQueue } from '@/lib/releases';
+import { albumSchema, releaseBreadcrumbs } from '@/lib/structured-data';
 import type { Release } from '@/types';
-import { PlatformLinks } from './PlatformLinks';
+import { PlatformLinksSection } from './PlatformLinks';
 import { ReleaseHeader } from './ReleaseHeader';
 import { ReleaseNotes } from './ReleaseNotes';
 import { ReleaseThemeScope } from './ReleaseThemeScope';
@@ -19,18 +19,23 @@ export function AlbumView({ release }: { release: Release }) {
       <JsonLd
         data={[
           albumSchema(release),
-          breadcrumbSchema([
-            { name: 'Müzik', path: '/music' },
-            { name: release.title, path: releasePath(release) },
-          ]),
+          releaseBreadcrumbs(release),
         ]}
       />
       <ReleaseHeader
         release={release}
+        lede={release.about?.[0]}
         actions={
           <>
             {queue.length > 0 && (
-              <PlayButton queue={queue} matchQueue subject={`${release.title} albümü`} label="Albümü önizle" variant="primary" />
+              <PlayButton
+                queue={queue}
+                matchQueue
+                subject={`${release.title} albümü`}
+                label="Albümü önizle"
+                variant="primary"
+                className="col-span-2"
+              />
             )}
             <ShareActions release={release} />
           </>
@@ -39,10 +44,8 @@ export function AlbumView({ release }: { release: Release }) {
       <EditorialSection id="tracks" label="Parçalar">
         <Tracklist release={release} />
       </EditorialSection>
-      <ReleaseNotes release={release} />
-      <EditorialSection id="listen" label="Dinle">
-        <PlatformLinks links={release.links} subject={release.title} showHeading={false} />
-      </EditorialSection>
+      <ReleaseNotes release={release} skipParagraphs={release.about?.[0] ? 1 : 0} />
+      <PlatformLinksSection links={release.links} subject={release.title} />
     </ReleaseThemeScope>
   );
 }

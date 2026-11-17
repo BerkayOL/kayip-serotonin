@@ -5,6 +5,7 @@ import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { PlayerBar } from '@/components/music/PlayerBar';
 import { PlayerProvider } from '@/components/music/PlayerProvider';
+import { BRAND_COLORS } from '@/lib/brand';
 import { siteMetadata } from '@/lib/metadata';
 
 const dmSerifDisplay = DM_Serif_Display({
@@ -22,7 +23,7 @@ const dmSans = DM_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0d0b0b',
+  themeColor: BRAND_COLORS.background,
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,

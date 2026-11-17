@@ -25,11 +25,13 @@ export function ShareActions({ release, track }: ShareActionsProps) {
   const slug = isTrackPage ? `${release.slug}-${track.slug}` : release.slug;
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    // `contents`: the buttons join the parent's action row/grid directly.
+    <div className="contents">
       <ShareLinkButton title={`${title} — Kayıp Serotonin`} path={path} />
       <StoryCardDialog
         fileName={`Kayip-Serotonin-${slug}-story.png`}
         content={{
+          artistName: artist.name,
           kicker: isTrackPage ? `${release.title} · ${formatTrackNumber(track.number)}` : releaseKicker(release),
           title,
           quote,

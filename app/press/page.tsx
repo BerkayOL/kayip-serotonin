@@ -5,10 +5,11 @@ import { ReleaseArtwork } from '@/components/releases/ReleaseArtwork';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { BrandColorPalette } from '@/components/ui/BrandColorPalette';
 import { CopyTextButton } from '@/components/ui/CopyTextButton';
+import { Duration } from '@/components/ui/Duration';
 import { EditorialSection } from '@/components/ui/EditorialSection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { artist } from '@/data/artist';
-import { featuredRelease, getRelease } from '@/data/releases';
+import { featuredRelease, firstSingle } from '@/data/releases';
 import { formatDuration, formatReleaseDate, formatTrackNumber } from '@/lib/format';
 import { generatePageMetadata } from '@/lib/metadata';
 import { releaseDurationSeconds, releasePath, releaseTypeLabel } from '@/lib/releases';
@@ -16,22 +17,14 @@ import { breadcrumbSchema } from '@/lib/structured-data';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Basın Kiti (EPK)',
-  description: 'Kayıp Serotonin basın kiti: biyografi, Yan Etkiler albüm bilgileri, logo ve kapak görselleri, basın iletişimi.',
+  description: `Kayıp Serotonin basın kiti: biyografi, ${featuredRelease.title} bilgileri, logo ve kapak görselleri, basın iletişimi.`,
   path: '/press',
 });
 
 const album = featuredRelease;
-const firstSingle = getRelease('sinirlariastin');
 const albumDate = album.releaseDate ? ` (${formatReleaseDate(album.releaseDate)})` : '';
 
-const pressBio = [
-  artist.description,
-  firstSingle
-    ? `Diskografimizde ilk single “${firstSingle.title}” ve ${album.tracks.length} parçalık albüm “${album.title}”${albumDate} yer alıyor.`
-    : '',
-]
-  .filter(Boolean)
-  .join(' ');
+const pressBio = `${artist.description} Diskografimizde ilk single “${firstSingle.title}” ve ${album.tracks.length} parçalık albüm “${album.title}”${albumDate} yer alıyor.`;
 
 const facts = [
   { label: 'Kurucular', value: artist.members.join(' & ') },
@@ -74,9 +67,9 @@ export default function PressPage() {
             <ol className="m-0 list-none border-t border-ks-border p-0">
               {album.tracks.map((track) => (
                 <li key={track.slug} className="flex items-baseline gap-4 border-b border-ks-border py-3 text-sm">
-                  <span className="font-mono text-xs text-ks-subtle">{formatTrackNumber(track.number)}</span>
+                  <span className="text-xs tabular-nums text-ks-subtle">{formatTrackNumber(track.number)}</span>
                   <span className="flex-1 text-ks-fg">{track.title}</span>
-                  <span className="font-mono text-xs tabular-nums text-ks-subtle">{formatDuration(track.durationSeconds)}</span>
+                  <Duration seconds={track.durationSeconds} className="text-xs text-ks-subtle" />
                 </li>
               ))}
             </ol>

@@ -2,11 +2,22 @@ import type { ReactNode } from 'react';
 import { BackLink } from '@/components/ui/BackLink';
 import { artist } from '@/data/artist';
 import type { Release } from '@/types';
+import { PlatformLinksPending } from './PlatformLinks';
 import { ReleaseArtwork } from './ReleaseArtwork';
 import { ReleaseMeta } from './ReleaseMeta';
 
+/** Action row: two columns on phones (primary action spans both), a row from sm. */
+export const RELEASE_ACTIONS_CLASS = 'grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:items-center';
+
+interface ReleaseHeaderProps {
+  release: Release;
+  actions: ReactNode;
+  /** Opening paragraph; defaults to the release description. */
+  lede?: string;
+}
+
 /** Top of a release page: cover beside title, metadata and actions. */
-export function ReleaseHeader({ release, actions }: { release: Release; actions: ReactNode }) {
+export function ReleaseHeader({ release, actions, lede = release.description }: ReleaseHeaderProps) {
   return (
     <header className="ks-container pb-16 pt-24 sm:pt-28 md:pb-24">
       <div className="mb-8">
@@ -23,8 +34,9 @@ export function ReleaseHeader({ release, actions }: { release: Release; actions:
           </h1>
           <span className="block h-px w-16 bg-release-accent" aria-hidden="true" />
           <ReleaseMeta release={release} />
-          <p className="m-0 max-w-[52ch] leading-relaxed text-ks-muted">{release.description}</p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">{actions}</div>
+          <p className="m-0 max-w-[52ch] leading-relaxed text-ks-muted">{lede}</p>
+          <div className={RELEASE_ACTIONS_CLASS}>{actions}</div>
+          <PlatformLinksPending links={release.links} />
         </div>
       </div>
     </header>

@@ -3,13 +3,15 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { ReleaseTimeline } from '@/components/story/ReleaseTimeline';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { artist } from '@/data/artist';
+import { featuredRelease, firstSingle } from '@/data/releases';
+import { releaseTypeLabel } from '@/lib/releases';
 import { generatePageMetadata } from '@/lib/metadata';
 import { breadcrumbSchema, musicGroupSchema } from '@/lib/structured-data';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Hikâye',
   description:
-    'Kayıp Serotonin — Berkay Ay ve Halim Parlak tarafından kurulan bağımsız müzik projesinin hikâyesi; Sınırları Aştın’dan Yan Etkiler’e.',
+    'Kayıp Serotonin — Berkay Ay ve Halim Parlak tarafından kurulan bağımsız müzik projesinin hikâyesi ve yayınları.',
   path: '/story',
 });
 
@@ -24,7 +26,7 @@ const CHAPTERS = [
   },
   {
     label: '03 — Yolculuk',
-    text: 'İlk single “Sınırları Aştın” ile başlayan yolculuk, dört parçalık albüm “Yan Etkiler” ile devam ediyor.',
+    text: `İlk single “${firstSingle.title}” ile başlayan yolculuk, ${featuredRelease.tracks.length} parçalık ${releaseTypeLabel(featuredRelease.type).toLocaleLowerCase('tr-TR')} “${featuredRelease.title}” ile devam ediyor.`,
   },
 ] as const;
 

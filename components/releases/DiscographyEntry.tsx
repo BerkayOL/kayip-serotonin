@@ -8,10 +8,10 @@ import { ReleaseThemeScope } from './ReleaseThemeScope';
 
 export function DiscographyEntry({ release, priority = false }: { release: Release; priority?: boolean }) {
   return (
-    <ReleaseThemeScope release={release} className="border-b border-ks-border py-10 first:pt-0 md:py-14">
+    <ReleaseThemeScope release={release} className="border-b border-ks-border py-10 first:pt-0 last:border-b-0 md:py-14">
       <article className="grid grid-cols-1 gap-6 sm:grid-cols-[12rem_1fr] sm:gap-10 lg:grid-cols-[16rem_1fr]">
-        <Link href={releasePath(release)} tabIndex={-1} aria-hidden="true" className="w-40 sm:w-auto">
-          <ReleaseArtwork artwork={release.artwork} sizes="(min-width: 1024px) 256px, 192px" thumbnail decorative priority={priority} />
+        <Link href={releasePath(release)} tabIndex={-1} aria-hidden="true" className="w-full max-w-sm sm:w-auto">
+          <ReleaseArtwork artwork={release.artwork} sizes="(min-width: 1024px) 256px, (min-width: 640px) 192px, 384px" decorative priority={priority} />
         </Link>
 
         <div className="flex min-w-0 flex-col gap-4">
@@ -31,7 +31,7 @@ export function DiscographyEntry({ release, priority = false }: { release: Relea
                     href={trackPath(release, track)}
                     className="flex min-h-11 items-baseline gap-3 py-2 text-sm text-ks-muted transition-colors duration-200 hover:text-ks-fg"
                   >
-                    <span className="font-mono text-xs text-ks-subtle" aria-hidden="true">
+                    <span className="text-xs tabular-nums text-ks-subtle" aria-hidden="true">
                       {formatTrackNumber(track.number)}
                     </span>
                     {track.title}

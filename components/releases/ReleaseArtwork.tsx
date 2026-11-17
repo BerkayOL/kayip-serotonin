@@ -10,7 +10,6 @@ interface ReleaseArtworkProps {
   thumbnail?: boolean;
   /** Decorative when the title is printed right next to it. */
   decorative?: boolean;
-  className?: string;
 }
 
 export function ReleaseArtwork({
@@ -19,12 +18,11 @@ export function ReleaseArtwork({
   priority = false,
   thumbnail = false,
   decorative = false,
-  className = '',
 }: ReleaseArtworkProps) {
   const src = thumbnail ? (artwork.thumbnailSrc ?? artwork.src) : artwork.src;
 
   return (
-    <div className={`relative aspect-square w-full overflow-hidden border border-ks-border bg-ks-surface ${className}`}>
+    <div className="relative aspect-square w-full overflow-hidden border border-ks-border bg-ks-surface">
       <Image
         src={src}
         alt={decorative ? '' : artwork.alt}

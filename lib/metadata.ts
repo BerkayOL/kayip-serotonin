@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
+import { featuredRelease, releases } from '@/data/releases';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kayipserotonin.com.tr';
 
 export const siteMetadata = {
   name: 'Kayıp Serotonin',
   url: siteUrl,
-  description:
-    'Kayıp Serotonin — Berkay Ay ve Halim Parlak tarafından kurulan bağımsız müzik projesi. Albüm: Yan Etkiler.',
+  description: `Kayıp Serotonin — Berkay Ay ve Halim Parlak tarafından kurulan bağımsız müzik projesi. ${featuredRelease.title}.`,
   locale: 'tr_TR',
   keywords: [
     'Kayıp Serotonin',
-    'Yan Etkiler',
-    'Birbirimize Denk Geldik',
-    'Yıldızları Romantikleştirmeyin',
-    'Ateşte Piştik',
-    'Cennet Sana',
-    'Sınırları Aştın',
+    // Release and track titles come from the release data.
+    ...new Set(releases.flatMap((release) => [release.title, ...release.tracks.map((track) => track.title)])),
     'Berkay Ay',
     'Halim Parlak',
     'Türkçe alternatif müzik',

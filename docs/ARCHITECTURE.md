@@ -429,7 +429,11 @@ Routes: /releases/[slug] renders AlbumView (several tracks) or SingleView (one t
 
 Audio
 
-One <audio> element, owned by components/music/PlayerProvider.tsx in the root layout. Components start playback through usePlayerActions(); state transitions live in the pure reducer components/music/player-state.ts. Playback always starts inside a user gesture; nothing autoplays. Previews are short files under public/audio/<release>/; a full-length file (the released single) is capped by preview.playableSeconds.
+One <audio> element, owned by components/music/PlayerProvider.tsx in the root layout. Components start playback through usePlayerActions().
+
+Layers: player-state.ts (pure reducer: queue, status, time) → playback-controller.ts (all playback decisions against an AudioLike interface; state updates synchronously, so rapid clicks and OS media keys never act on stale state) → PlayerProvider.tsx (thin React shell and contexts). The controller is unit-tested with a fake audio element in tests/playback-controller.test.ts.
+
+Playback always starts inside a user gesture; nothing autoplays. A finished preview only advances to the next track if the visitor still wants playback (not after pausing or scrubbing to the end). Previews are short files under public/audio/<release>/; a full-length file (the released single) is capped by preview.playableSeconds.
 
 Never place album masters in public/. scripts/make-album-assets.mjs builds previews and artwork from local masters.
 

@@ -1,18 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
-const FEEDBACK_MS = 2500;
+import { useTransientMessage } from '@/components/ui/useTransientMessage';
 
 /** Opens the native share sheet, or copies the link where that is unavailable. */
 export function ShareLinkButton({ title, path }: { title: string; path: string }) {
-  const [feedback, setFeedback] = useState('');
-
-  useEffect(() => {
-    if (!feedback) return;
-    const timeout = window.setTimeout(() => setFeedback(''), FEEDBACK_MS);
-    return () => window.clearTimeout(timeout);
-  }, [feedback]);
+  const [feedback, setFeedback] = useTransientMessage();
 
   const share = async () => {
     const url = new URL(path, window.location.origin).toString();
@@ -32,14 +24,15 @@ export function ShareLinkButton({ title, path }: { title: string; path: string }
     }
   };
 
+  // Feedback replaces the label briefly and is announced through the status region.
   return (
-    <span className="inline-flex items-center gap-3">
-      <button type="button" onClick={share} className="ks-btn ks-btn-outline min-h-11">
-        Paylaş
+    <>
+      <button type="button" onClick={share} className="ks-btn ks-btn-outline min-h-11 justify-center">
+        {feedback || 'Paylaş'}
       </button>
-      <span className="text-xs text-ks-muted" role="status">
+      <span className="sr-only" role="status">
         {feedback}
       </span>
-    </span>
+    </>
   );
 }

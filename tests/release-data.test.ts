@@ -86,6 +86,24 @@ describe('release data', () => {
     }
   });
 
+  it('never uses an epigraph that already appears as a signature line', () => {
+    for (const release of releases) {
+      if (!release.epigraph) continue;
+      for (const track of release.tracks) {
+        if (track.signatureLine) assert.ok(!release.epigraph.text.includes(track.signatureLine), track.title);
+      }
+    }
+  });
+
+  it('shows only the official track titles, never the master file names', () => {
+    const userFacing = ['app', 'components', 'data', 'lib'].map((dir) => path.join(projectRoot, dir));
+    const offenders = userFacing
+      .flatMap(listFiles)
+      .filter((file) => /\.(ts|tsx)$/.test(file))
+      .filter((file) => readFileSync(file, 'utf8').includes('Yanlış Zamana Denk Geldik'));
+    assert.deepEqual(offenders, []);
+  });
+
   it('only references artwork and audio that exist', () => {
     for (const release of releases) {
       assert.ok(existsSync(publicFile(release.artwork.src)), release.artwork.src);

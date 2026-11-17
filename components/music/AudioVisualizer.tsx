@@ -1,51 +1,33 @@
-'use client';
-
 interface AudioVisualizerProps {
   isPlaying: boolean;
   barCount?: number;
   className?: string;
-  variant?: 'compact' | 'expanded';
 }
 
-// CSS-animation-only visualizer — zero JS DOM writes during playback.
-// Each bar uses a unique animation-delay to create staggered wave effect.
-// animation-play-state is toggled via the data-playing attribute, which
-// is compositor-friendly (no layout, no paint).
-export function AudioVisualizer({
-  isPlaying,
-  barCount = 16,
-  className = '',
-  variant = 'compact',
-}: AudioVisualizerProps) {
-  const heightClass = variant === 'expanded' ? 'h-12' : 'h-5';
+const STAGGER_RANGE_MS = 700;
+const BASE_DURATION_MS = 600;
+const DURATION_STEP_MS = 80;
 
+/**
+ * Decorative level bars driven purely by CSS (`.ks-viz-bar` in globals.css):
+ * no JS work during playback, transform/opacity only. Bars pause via
+ * animation-play-state and stop entirely under prefers-reduced-motion.
+ */
+export function AudioVisualizer({ isPlaying, barCount = 16, className = '' }: AudioVisualizerProps) {
   return (
-    <div
-      className={`flex items-end gap-[3px] select-none ${heightClass} ${className}`}
-      aria-hidden="true"
-      data-playing={isPlaying ? 'true' : 'false'}
-    >
-      {Array.from({ length: barCount }).map((_, i) => {
-        // Stagger delay creates wave-like motion across bars.
-        // Delay range: 0ms – 700ms, distributed across barCount.
-        const delayMs = Math.round((i / Math.max(barCount - 1, 1)) * 700);
-        // Duration varies slightly per bar for organic feel.
-        const durationMs = 600 + (i % 4) * 80;
-        const isAccent = i % 3 === 0;
-
-        return (
-          <div
-            key={i}
-            className="ks-viz-bar w-[3px] rounded-full"
-            style={{
-              backgroundColor: isAccent ? 'var(--ks-accent)' : 'var(--ks-fg)',
-              animationDelay: `${delayMs}ms`,
-              animationDuration: `${durationMs}ms`,
-              animationPlayState: isPlaying ? 'running' : 'paused',
-            }}
-          />
-        );
-      })}
+    <div className={`flex h-5 select-none items-end gap-[3px] ${className}`} aria-hidden="true">
+      {Array.from({ length: barCount }, (_, i) => (
+        <div
+          key={i}
+          className="ks-viz-bar w-[3px] rounded-full"
+          style={{
+            backgroundColor: i % 3 === 0 ? 'var(--ks-accent)' : 'var(--ks-fg)',
+            animationDelay: `${Math.round((i / Math.max(barCount - 1, 1)) * STAGGER_RANGE_MS)}ms`,
+            animationDuration: `${BASE_DURATION_MS + (i % 4) * DURATION_STEP_MS}ms`,
+            animationPlayState: isPlaying ? 'running' : 'paused',
+          }}
+        />
+      ))}
     </div>
   );
 }

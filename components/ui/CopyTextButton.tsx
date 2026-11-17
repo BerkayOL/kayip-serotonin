@@ -1,17 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-
-const FEEDBACK_MS = 2500;
+import { useTransientMessage } from './useTransientMessage';
 
 export function CopyTextButton({ text, label }: { text: string; label: string }) {
-  const [feedback, setFeedback] = useState('');
-
-  useEffect(() => {
-    if (!feedback) return;
-    const timeout = window.setTimeout(() => setFeedback(''), FEEDBACK_MS);
-    return () => window.clearTimeout(timeout);
-  }, [feedback]);
+  const [feedback, setFeedback] = useTransientMessage();
 
   const copy = async () => {
     try {

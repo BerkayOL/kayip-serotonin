@@ -43,6 +43,14 @@ export function formatReleaseDate(date: IsoDate): string {
   return turkishDate.format(new Date(`${date}T00:00:00Z`));
 }
 
+/** Titles whose longest word exceeds this get a smaller display size. */
+export const LONG_WORD_THRESHOLD = 14;
+
+/** Length of the longest word, for sizing titles that must not break mid-word. */
+export function longestWordLength(text: string): number {
+  return Math.max(0, ...text.split(/\s+/).map((word) => word.length));
+}
+
 /** Two-digit track number, e.g. 1 → "01". */
 export function formatTrackNumber(trackNumber: number): string {
   return String(trackNumber).padStart(2, '0');

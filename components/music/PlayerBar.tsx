@@ -66,7 +66,7 @@ export function PlayerBar() {
       aria-label="Önizleme oynatıcısı"
       className="animate-fade-up fixed bottom-3 left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-2xl -translate-x-1/2 sm:bottom-6"
     >
-      <div className="flex flex-col gap-2 rounded-sm border border-ks-border-strong bg-ks-bg/95 p-3 shadow-lg sm:p-4">
+      <div className="flex flex-col gap-2 rounded-sm border border-ks-border-strong bg-ks-bg/95 p-3 sm:p-4">
         <div className="flex items-center gap-3">
           <Link href={track.href} className="relative h-11 w-11 shrink-0 overflow-hidden border border-ks-border" tabIndex={-1} aria-hidden="true">
             <Image src={track.artworkSrc} alt="" fill sizes="44px" className="object-cover" />

@@ -1,6 +1,8 @@
 // Draws a 9:16 story card (Instagram / TikTok) on a canvas. Browser-only.
+import { BRAND_COLORS } from '@/lib/brand';
 
 export interface StoryCardContent {
+  artistName: string;
   kicker: string;
   title: string;
   quote?: string;
@@ -22,10 +24,6 @@ const HEIGHT = 1920;
 const MARGIN = 110;
 const ARTWORK_SIZE = 860;
 const ARTWORK_TOP = 330;
-const BACKGROUND = '#0d0b0b';
-const FOREGROUND = '#ede5db';
-const MUTED = 'rgba(232, 221, 208, 0.72)';
-const SUBTLE = 'rgba(232, 221, 208, 0.58)';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -53,6 +51,20 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number
   return lines;
 }
 
+/** Same number of lines as greedy wrapping, but as even as possible. */
+function balancedLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const greedy = wrapLines(ctx, text, maxWidth);
+  if (greedy.length < 2) return greedy;
+  let low = maxWidth / 2;
+  let high = maxWidth;
+  for (let step = 0; step < 12; step++) {
+    const mid = (low + high) / 2;
+    if (wrapLines(ctx, text, mid).length > greedy.length) low = mid;
+    else high = mid;
+  }
+  return wrapLines(ctx, text, high);
+}
+
 function drawLines(ctx: CanvasRenderingContext2D, lines: string[], top: number, lineHeight: number): number {
   lines.forEach((line, index) => ctx.fillText(line, WIDTH / 2, top + index * lineHeight));
   return top + lines.length * lineHeight;
@@ -68,23 +80,23 @@ export async function renderStoryCard(content: StoryCardContent, fonts: StoryCar
   const artwork = await loadImage(content.artworkSrc);
   const textWidth = WIDTH - MARGIN * 2;
 
-  ctx.fillStyle = BACKGROUND;
+  ctx.fillStyle = BRAND_COLORS.background;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
 
-  ctx.fillStyle = MUTED;
+  ctx.fillStyle = BRAND_COLORS.muted;
   ctx.font = `500 30px ${fonts.ui}`;
   ctx.letterSpacing = '9px';
-  ctx.fillText('KAYIP SEROTONİN', WIDTH / 2, 200);
-  ctx.fillStyle = SUBTLE;
+  ctx.fillText(content.artistName.toLocaleUpperCase('tr-TR'), WIDTH / 2, 200);
+  ctx.fillStyle = BRAND_COLORS.subtle;
   ctx.font = `400 22px ${fonts.ui}`;
   ctx.letterSpacing = '4px';
   ctx.fillText(content.byline.toLocaleUpperCase('tr-TR'), WIDTH / 2, 250);
 
   const artworkLeft = (WIDTH - ARTWORK_SIZE) / 2;
   ctx.drawImage(artwork, artworkLeft, ARTWORK_TOP, ARTWORK_SIZE, ARTWORK_SIZE);
-  ctx.strokeStyle = 'rgba(232, 221, 208, 0.25)';
+  ctx.strokeStyle = BRAND_COLORS.hairline;
   ctx.lineWidth = 2;
   ctx.strokeRect(artworkLeft, ARTWORK_TOP, ARTWORK_SIZE, ARTWORK_SIZE);
 
@@ -94,15 +106,15 @@ export async function renderStoryCard(content: StoryCardContent, fonts: StoryCar
   ctx.letterSpacing = '7px';
   ctx.fillText(content.kicker.toLocaleUpperCase('tr-TR'), WIDTH / 2, cursor);
 
-  ctx.fillStyle = FOREGROUND;
+  ctx.fillStyle = BRAND_COLORS.foreground;
   ctx.font = `400 76px ${fonts.display}`;
   ctx.letterSpacing = '0px';
-  cursor = drawLines(ctx, wrapLines(ctx, content.title, textWidth), cursor + 100, 86);
+  cursor = drawLines(ctx, balancedLines(ctx, content.title, textWidth), cursor + 100, 86);
 
   if (content.quote) {
-    ctx.fillStyle = MUTED;
+    ctx.fillStyle = BRAND_COLORS.muted;
     ctx.font = `italic 400 36px ${fonts.display}`;
-    drawLines(ctx, wrapLines(ctx, `“${content.quote}”`, textWidth), cursor + 30, 50);
+    drawLines(ctx, balancedLines(ctx, `“${content.quote}”`, textWidth), cursor + 30, 50);
   }
 
   ctx.fillStyle = content.accent;

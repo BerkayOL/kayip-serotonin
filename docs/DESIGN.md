@@ -530,9 +530,13 @@ Layout
 
 EditorialSection is the standard section: a narrow label column (sticky on desktop) beside the content. PageHeader is the standard header for secondary pages.
 
+Numbers
+
+Track numbers, durations and times use DM Sans with tabular figures (tabular-nums). There is no monospace face in the system. Durations render through <Duration>, which also gives screen readers a spoken form.
+
 Motion
 
-animate-reveal: one short top-down wipe for the main cover of a page. It starts 60% visible so the LCP image paints immediately. Entrance motion otherwise uses animate-fade-up / animate-fade-in with the existing delay utilities. All of it collapses under prefers-reduced-motion.
+animate-reveal: one short top-down wipe for the main cover of a page. It starts 60% visible so the LCP image paints immediately. Entrance motion otherwise uses animate-fade-up / animate-fade-in with anim-delay-100…500 (named so they do not clash with Tailwind's transition delay-* utilities). All of it collapses under prefers-reduced-motion.
 
 Lyrics
 

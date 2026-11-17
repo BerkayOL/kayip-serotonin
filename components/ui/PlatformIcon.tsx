@@ -10,7 +10,7 @@ interface IconProps {
 }
 
 /** Spotify — 3 concentric arc marks inside a circle */
-export function SpotifyIcon({ className = '' }: IconProps) {
+function SpotifyIcon({ className = '' }: IconProps) {
   return (
     <svg
       width="18"
@@ -26,7 +26,7 @@ export function SpotifyIcon({ className = '' }: IconProps) {
 }
 
 /** Apple Music — quarter note (stem + filled notehead), their universal mark */
-export function AppleMusicIcon({ className = '' }: IconProps) {
+function AppleMusicIcon({ className = '' }: IconProps) {
   return (
     <svg
       width="18"
@@ -43,7 +43,7 @@ export function AppleMusicIcon({ className = '' }: IconProps) {
 }
 
 /** YouTube Music — play triangle inside circle */
-export function YouTubeMusicIcon({ className = '' }: IconProps) {
+function YouTubeMusicIcon({ className = '' }: IconProps) {
   return (
     <svg
       width="18"
@@ -59,7 +59,7 @@ export function YouTubeMusicIcon({ className = '' }: IconProps) {
 }
 
 /** YouTube — classic rounded-rect with play triangle */
-export function YouTubeIcon({ className = '' }: IconProps) {
+function YouTubeIcon({ className = '' }: IconProps) {
   return (
     <svg
       width="18"
@@ -75,7 +75,7 @@ export function YouTubeIcon({ className = '' }: IconProps) {
 }
 
 /** TIDAL — overlapping diamond/chevron rows (their iconic mark) */
-export function TidalIcon({ className = '' }: IconProps) {
+function TidalIcon({ className = '' }: IconProps) {
   return (
     <svg
       width="18"

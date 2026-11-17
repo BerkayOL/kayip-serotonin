@@ -2,11 +2,11 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShareActions } from '@/components/share/ShareActions';
 import { EditorialSection } from '@/components/ui/EditorialSection';
-import { releasePath, toPlayableQueue } from '@/lib/releases';
-import { breadcrumbSchema, recordingSchema } from '@/lib/structured-data';
+import { toPlayableQueue } from '@/lib/releases';
+import { releaseBreadcrumbs, recordingSchema } from '@/lib/structured-data';
 import type { Release, ReleaseCredits } from '@/types';
 import { Lyrics } from './Lyrics';
-import { PlatformLinks } from './PlatformLinks';
+import { PlatformLinksSection } from './PlatformLinks';
 import { ReleaseHeader } from './ReleaseHeader';
 import { ReleaseThemeScope } from './ReleaseThemeScope';
 
@@ -43,24 +43,21 @@ export function SingleView({ release }: { release: Release }) {
       <JsonLd
         data={[
           recordingSchema(release, track),
-          breadcrumbSchema([
-            { name: 'Müzik', path: '/music' },
-            { name: release.title, path: releasePath(release) },
-          ]),
+          releaseBreadcrumbs(release),
         ]}
       />
       <ReleaseHeader
         release={release}
         actions={
           <>
-            {queue.length > 0 && <PlayButton queue={queue} subject={release.title} label="Önizle" variant="primary" />}
+            {queue.length > 0 && (
+              <PlayButton queue={queue} subject={release.title} label="Önizle" variant="primary" className="col-span-2" />
+            )}
             <ShareActions release={release} />
           </>
         }
       />
-      <EditorialSection id="listen" label="Dinle">
-        <PlatformLinks links={release.links} subject={release.title} showHeading={false} />
-      </EditorialSection>
+      <PlatformLinksSection links={release.links} subject={release.title} />
       {track.lyrics && (
         <EditorialSection id="lyrics" label="Sözler ve notlar">
           <Lyrics stanzas={track.lyrics} />

@@ -7,15 +7,14 @@ interface EditorialSectionProps {
   /** Optional supporting content under the label (sticky on desktop). */
   aside?: ReactNode;
   children: ReactNode;
-  className?: string;
 }
 
 /** The site's editorial rhythm: a narrow label column beside the content. */
-export function EditorialSection({ id, label, aside, children, className = '' }: EditorialSectionProps) {
+export function EditorialSection({ id, label, aside, children }: EditorialSectionProps) {
   const headingId = `${id}-heading`;
 
   return (
-    <section id={id} aria-labelledby={headingId} className={`ks-section border-t border-ks-border ${className}`}>
+    <section id={id} aria-labelledby={headingId} className="ks-section border-t border-ks-border">
       <div className="ks-container grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-16">
         <div className="md:col-span-3">
           <div className="flex flex-col gap-4 md:sticky md:top-28">

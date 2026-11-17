@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getRelease, getTrack } from '@/data/releases';
 import { lyricsToPlainText, toStanzas } from '@/lib/lyrics';
+import { LONG_WORD_THRESHOLD, longestWordLength } from '@/lib/format';
 import {
   adjacentTracks,
   hasTrackPages,
   listeningLinks,
   releaseDurationSeconds,
+  releaseSummary,
   releaseTypeLabel,
   toPlayableQueue,
   toPlayableTrack,
@@ -71,6 +73,23 @@ describe('release helpers', () => {
   it('cannot play a track without a preview', () => {
     const silent = { ...album.tracks[0], preview: undefined };
     assert.equal(toPlayableTrack(album, silent), null);
+  });
+});
+
+describe('release summaries and titles', () => {
+  it('appends the track list to an album summary', () => {
+    assert.equal(
+      releaseSummary(album),
+      "Kayıp Serotonin'in dört parçalık albümü Yan Etkiler. Parçalar: Birbirimize Denk Geldik, Yıldızları Romantikleştirmeyin, Ateşte Piştik ve Cennet Sana.",
+    );
+    assert.equal(releaseSummary(single), single.description);
+  });
+
+  it('flags titles whose longest word needs a smaller display size', () => {
+    assert.equal(longestWordLength('Yıldızları Romantikleştirmeyin'), 19);
+    assert.ok(longestWordLength('Yıldızları Romantikleştirmeyin') > LONG_WORD_THRESHOLD);
+    assert.ok(longestWordLength('Cennet Sana') <= LONG_WORD_THRESHOLD);
+    assert.equal(longestWordLength(''), 0);
   });
 });
 

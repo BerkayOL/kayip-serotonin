@@ -42,11 +42,14 @@ export function useMediaSession(playback: PlaybackInfo, currentTime: number, act
       artwork: [{ src: track.artworkSrc }],
     });
 
+    const inQueue = hasNext || hasPrevious;
     const handlers: [MediaSessionAction, MediaSessionActionHandler | null][] = [
       ['play', actions.play],
       ['pause', actions.pause],
-      ['seekbackward', () => actions.skipBy(-SKIP_SECONDS)],
-      ['seekforward', () => actions.skipBy(SKIP_SECONDS)],
+      // With a queue, iOS shows ±10 s instead of previous/next when seek
+      // handlers exist; keep track navigation on the lock screen.
+      ['seekbackward', inQueue ? null : () => actions.skipBy(-SKIP_SECONDS)],
+      ['seekforward', inQueue ? null : () => actions.skipBy(SKIP_SECONDS)],
       ['seekto', (details) => actions.seek(details.seekTime ?? 0)],
       ['previoustrack', hasPrevious ? actions.previous : null],
       ['nexttrack', hasNext ? actions.next : null],

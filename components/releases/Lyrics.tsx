@@ -13,7 +13,7 @@ export function Lyrics({ stanzas }: LyricsProps) {
       <div className="flex flex-col gap-8">
         <p className="m-0 text-sm text-ks-muted">Bir dizeyi seç: ardındaki not açılır.</p>
         {stanzas.map((stanza, stanzaIndex) => (
-          <p key={stanzaIndex} className="m-0 font-display text-xl leading-snug sm:text-2xl md:text-[1.75rem]">
+          <p key={stanzaIndex} className="m-0 font-display text-lg leading-snug sm:text-2xl md:text-[1.75rem]">
             {stanza.map((line, lineIndex) =>
               line.note ? (
                 <AnnotatedLyricLine key={lineIndex} text={line.text} note={line.note} />
@@ -34,11 +34,11 @@ export function Lyrics({ stanzas }: LyricsProps) {
       {stanzas.map((stanza, stanzaIndex) => (
         <p
           key={stanzaIndex}
-          className="m-0 mb-8 break-inside-avoid font-display text-[1.0625rem] leading-relaxed text-ks-fg sm:text-xl"
+          className="m-0 mb-8 break-inside-avoid font-display text-base leading-[1.6] text-ks-fg sm:text-lg lg:text-xl"
         >
           {stanza.map((line, lineIndex) => (
             // Hanging indent: a wrapped line reads as a continuation, not a new line.
-            <span key={lineIndex} className="block pl-4 -indent-4">
+            <span key={lineIndex} className="block pl-3 -indent-3">
               {line.text}
             </span>
           ))}

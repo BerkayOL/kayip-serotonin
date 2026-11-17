@@ -23,15 +23,17 @@ export const yanEtkiler: Release = {
     width: 1254,
     height: 1254,
   },
-  description:
-    "Kayıp Serotonin'in dört parçalık albümü Yan Etkiler: Birbirimize Denk Geldik, Yıldızları Romantikleştirmeyin, Ateşte Piştik ve Cennet Sana.",
+  // Track titles are appended where needed (releaseSummary), not repeated here.
+  description: "Kayıp Serotonin'in dört parçalık albümü Yan Etkiler.",
   about: [
     'Yan Etkiler dört parçadan oluşuyor: aynı hikâyeye düşüp aynı sona varamayan iki insan, parlarken yanında olup ışıklar sönünce eksilenler, ateşte pişerken gölgede kalanlar ve kilit vurulmuş bir kalp.',
     "Ateşte Piştik'teki “Son diye çizdiğiniz o sınırları aştık.” dizesi, ilk single Sınırları Aştın'ın adını yeniden anıyor.",
   ],
+  // Deliberately not a signature line, so the home page does not repeat a
+  // line already shown in the tracklist.
   epigraph: {
-    text: 'Yıldızları romantikleştirmeyin,\nOnları yıldız yapan karanlığın ta kendisiydi...',
-    trackSlug: 'yildizlari-romantiklestirmeyin',
+    text: 'Sen beyazdın, ben siyah; yan yana griydik\nNe aydınlığa vardık, ne karanlıktan çıktık',
+    trackSlug: 'birbirimize-denk-geldik',
   },
   links: {},
   theme: {

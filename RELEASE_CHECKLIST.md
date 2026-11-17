@@ -9,13 +9,18 @@ Yayın komutu yalnızca sanatçılar tarafından verilir.
 |---|---|
 | Yayınlanacak branch | `feature/yan-etkiler-2026-12-04` (yalnızca yerel, upstream yok) |
 | Production | Cloudflare Pages → GitHub `origin/main` otomatik build |
-| Push koruması | `.git/hooks/pre-push` (yerel): albüm branch'ini ve albüm dosyalarını içeren push'ları engeller |
+| Push koruması | `.git/hooks/pre-push` (yerel): albüm branch'ini, albüm dosyası içeren push'ları ve albümden/parçalardan söz eden **her** yeni commit'i (merge dahil) engeller. `--no-verify` bu korumayı atlar; kullanma. |
 | Master dosyalar | Depo kökündeki 4 MP3 + `KAPAK BU.png` — `.git/info/exclude` ile Git dışında, `public/` içine kopyalanmaz |
 | Web dosyaları | `public/audio/yan-etkiler/*.m4a` (30 sn önizleme), `public/artwork/yan-etkiler*.jpg` |
 
 Önizlemeleri ve kapağı yeniden üretmek için: `node scripts/make-album-assets.mjs` (ffmpeg gerekir).
 
 ## 1. Yayından önce (3 Aralık'a kadar)
+
+**Yalnızca sizin yapabileceğiniz güvenlik ayarları (önerilir, hemen):**
+- [ ] Cloudflare Pages → Settings → Builds → *Preview deployments*: **None** (ya da yalnızca belirli branch'ler).
+- [ ] GitHub → `main` için branch protection / ruleset: force push yasak, değişiklik yalnızca PR ile.
+- [ ] Bu makinede Firebase CLI oturumu açık ve `.firebaserc` canlı projeyi gösteriyor: yayına kadar `firebase logout` önerilir; en azından `firebase deploy` çalıştırmayın.
 
 - [ ] **Parça adları:** 1. parça `Birbirimize Denk Geldik` olarak onaylandı. Kaynak dosyanın adı ve metadata'sı hâlâ `Yanlış Zamana Denk Geldik`; dağıtımcıdaki adla birebir aynı olduğunu kontrol et.
 - [ ] **Parça sırası ve süreler** dağıtımcıdakiyle aynı mı? Sitedekiler: 2:36 · 5:12 · 3:07 · 2:30 (toplam 13:25), masterlardan ölçüldü.

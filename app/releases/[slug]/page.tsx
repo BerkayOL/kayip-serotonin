@@ -4,7 +4,7 @@ import { AlbumView } from '@/components/releases/AlbumView';
 import { SingleView } from '@/components/releases/SingleView';
 import { getRelease, releases } from '@/data/releases';
 import { generatePageMetadata } from '@/lib/metadata';
-import { hasTrackPages, releasePath } from '@/lib/releases';
+import { hasTrackPages, releasePath, releaseSummary } from '@/lib/releases';
 
 interface ReleasePageProps {
   params: Promise<{ slug: string }>;
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ReleasePageProps): Promise<Me
   if (!release) return {};
   return generatePageMetadata({
     title: release.title,
-    description: release.description,
+    description: releaseSummary(release),
     path: releasePath(release),
     type: release.type === 'single' ? 'music.song' : 'music.album',
     hasRouteImage: true,

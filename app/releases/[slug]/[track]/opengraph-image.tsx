@@ -1,16 +1,13 @@
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard } from '@/components/seo/og-card';
 import { getRelease, getTrack, releases } from '@/data/releases';
-import { formatTrackNumber } from '@/lib/format';
-import { accentTextFor, hasTrackPages } from '@/lib/releases';
+import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard, trackOgContent } from '@/lib/og-card';
+import { trackStaticParams } from '@/lib/releases';
 
 export const alt = 'Kayıp Serotonin parçası';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export function generateStaticParams() {
-  return releases
-    .filter(hasTrackPages)
-    .flatMap((release) => release.tracks.map((track) => ({ slug: release.slug, track: track.slug })));
+  return trackStaticParams(releases);
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string; track: string }> }) {
@@ -18,12 +15,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const release = getRelease(slug);
   const track = release ? getTrack(release, trackSlug) : undefined;
   if (!release || !track) throw new Error('Unknown track');
-  return renderOgCard({
-    eyebrow: 'KAYIP SEROTONİN',
-    title: track.title,
-    subtitle: `${release.title} · ${formatTrackNumber(track.number)}`,
-    quote: track.signatureLine,
-    artworkSrc: release.artwork.src,
-    accent: accentTextFor(release),
-  });
+  return renderOgCard(trackOgContent(release, track));
 }

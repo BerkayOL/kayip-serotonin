@@ -6,28 +6,18 @@
 :root {
   --ks-bg:              #0d0b0b;
   --ks-surface:         #141010;
-  --ks-surface-raised:  #1c1717;
   --ks-fg:              #ede5db;
   --ks-muted:           rgba(232, 221, 208, 0.72);
   --ks-subtle:          rgba(232, 221, 208, 0.58); /* ≥ 4.5:1 on bg and surfaces */
   --ks-border:          rgba(232, 221, 208, 0.14);
   --ks-border-strong:   rgba(232, 221, 208, 0.30);
   --ks-accent:          #a35252;
-  --ks-accent-muted:    rgba(163, 82, 82, 0.18);
   --ks-accent-text:     #c47a70; /* accent as text: 5.9:1 on bg */
-  --ks-accent-fg:       #e8ddd0;
   /* Per-release accent; release pages override these from release data. */
   --release-accent:      var(--ks-accent);
   --release-accent-text: var(--ks-accent-text);
   --ks-font-display:    var(--font-dm-serif), 'Georgia', serif;
   --ks-font-ui:         var(--font-dm-sans), system-ui, sans-serif;
-  --ks-space-xs:   0.25rem;
-  --ks-space-sm:   0.5rem;
-  --ks-space-md:   1rem;
-  --ks-space-lg:   2rem;
-  --ks-space-xl:   4rem;
-  --ks-space-2xl:  6rem;
-  --ks-space-3xl:  10rem;
   --ks-section-py: clamp(4rem, 8vw, 8rem);
   --ks-content-max:  1400px;
   --ks-content-px:   clamp(1.25rem, 4vw, 4rem);
@@ -40,15 +30,12 @@
 @theme inline {
   --color-ks-bg:            var(--ks-bg);
   --color-ks-surface:       var(--ks-surface);
-  --color-ks-surface-raised: var(--ks-surface-raised);
   --color-ks-fg:            var(--ks-fg);
   --color-ks-muted:         var(--ks-muted);
   --color-ks-subtle:        var(--ks-subtle);
   --color-ks-border:        var(--ks-border);
   --color-ks-border-strong: var(--ks-border-strong);
   --color-ks-accent:        var(--ks-accent);
-  --color-ks-accent-muted:  var(--ks-accent-muted);
-  --color-ks-accent-fg:     var(--ks-accent-fg);
   --color-ks-accent-text:   var(--ks-accent-text);
   --color-release-accent:      var(--release-accent);
   --color-release-accent-text: var(--release-accent-text);
@@ -95,16 +82,6 @@ body {
 /* ─────────────────────────────────────────────────────────────────
    Typography Foundations
    ───────────────────────────────────────────────────────────────── */
-.font-display { font-family: var(--ks-font-display); }
-.font-ui      { font-family: var(--ks-font-ui); }
-
-.text-display-xl {
-  font-size: clamp(3.5rem, 10vw, 9rem);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  font-family: var(--ks-font-display);
-  font-weight: 400;
-}
 
 .text-display-lg {
   font-size: clamp(2.5rem, 6vw, 5.5rem);
@@ -227,7 +204,6 @@ body {
   background: var(--ks-border);
 }
 
-.ks-rule-strong { background: var(--ks-border-strong); }
 
 /* ─────────────────────────────────────────────────────────────────
    Button Primitives
@@ -236,7 +212,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.875rem 1.75rem;
+  padding: 0.875rem clamp(1rem, 4vw, 1.75rem); /* tighter on narrow phones */
+  white-space: nowrap;
   font-family: var(--ks-font-ui);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -255,15 +232,15 @@ body {
 
 .ks-btn-outline:hover {
   background: var(--ks-fg);
-  color: #0d0b0b !important;
+  color: var(--ks-bg) !important;
   border-color: var(--ks-fg);
 }
 
-.ks-btn-outline:hover * { color: #0d0b0b !important; }
+.ks-btn-outline:hover * { color: var(--ks-bg) !important; }
 
 .ks-btn-primary {
   background: var(--ks-fg);
-  color: #0d0b0b;
+  color: var(--ks-bg);
   border: 1px solid var(--ks-fg);
 }
 
@@ -286,11 +263,6 @@ body {
 @keyframes ks-fade-in {
   0%   { opacity: 0; }
   100% { opacity: 1; }
-}
-
-@keyframes ks-line-in {
-  0%   { transform: scaleX(0); }
-  100% { transform: none; }
 }
 
 @keyframes ks-page-enter {
@@ -321,12 +293,11 @@ body {
   animation: ks-reveal 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-600 { animation-delay: 600ms; }
+.anim-delay-100 { animation-delay: 100ms; }
+.anim-delay-200 { animation-delay: 200ms; }
+.anim-delay-300 { animation-delay: 300ms; }
+.anim-delay-400 { animation-delay: 400ms; }
+.anim-delay-500 { animation-delay: 500ms; }
 
 /* ─────────────────────────────────────────────────────────────────
    AudioVisualizer — CSS-only bar animation (P0 Performance Fix)

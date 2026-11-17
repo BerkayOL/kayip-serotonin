@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { TrackView } from '@/components/releases/TrackView';
 import { getRelease, getTrack, releases } from '@/data/releases';
 import { generatePageMetadata } from '@/lib/metadata';
-import { hasTrackPages, trackPath } from '@/lib/releases';
+import { artist } from '@/data/artist';
+import { hasTrackPages, releaseTypeLabel, trackPath, trackStaticParams } from '@/lib/releases';
 
 interface TrackPageProps {
   params: Promise<{ slug: string; track: string }>;
@@ -12,9 +13,7 @@ interface TrackPageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return releases
-    .filter(hasTrackPages)
-    .flatMap((release) => release.tracks.map((track) => ({ slug: release.slug, track: track.slug })));
+  return trackStaticParams(releases);
 }
 
 async function findTrack(params: TrackPageProps['params']) {
@@ -30,9 +29,9 @@ export async function generateMetadata({ params }: TrackPageProps): Promise<Meta
   const { release, track } = found;
   return generatePageMetadata({
     title: `${track.title} · ${release.title}`,
-    description: track.signatureLine
-      ? `“${track.signatureLine}” — ${track.title}, Kayıp Serotonin'in ${release.title} albümünden.`
-      : `${track.title}, Kayıp Serotonin'in ${release.title} albümünden.`,
+    description: [track.signatureLine && `“${track.signatureLine}”`, `${track.title} — ${artist.name}, ${release.title} (${releaseTypeLabel(release.type)}).`]
+      .filter(Boolean)
+      .join(' '),
     path: trackPath(release, track),
     type: 'music.song',
     hasRouteImage: true,

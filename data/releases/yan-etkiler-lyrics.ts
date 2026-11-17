@@ -117,7 +117,7 @@ export const yildizlariRomantiklestirmeyinLyrics = toStanzas([
     "Bizi değil, parlayan yanımızı sevdiniz.",
   ],
   [
-    "Şimdi anahtarı ayağımıza serseniz de—",
+    "Şimdi anahtarı ayağımıza serseniz de⁠—",
     "Açılmaz o kapı bir daha.",
     "(açılmaz bir daha...)",
   ],

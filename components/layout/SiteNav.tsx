@@ -54,7 +54,7 @@ export function SiteNav() {
     <>
       <header
         role="banner"
-        className="fixed top-0 left-0 right-0 z-50 bg-[var(--ks-bg)] border-b border-[var(--ks-border)]"
+        className="fixed top-0 left-0 right-0 z-50 bg-ks-bg border-b border-ks-border"
       >
         <nav
           aria-label="Ana navigasyon"
@@ -62,7 +62,7 @@ export function SiteNav() {
         >
           <Link
             href="/"
-            className="flex items-center gap-3 group focus-visible:outline-[var(--ks-accent)]"
+            className="flex items-center gap-3 group"
             aria-label="Kayıp Serotonin — Ana sayfaya git"
           >
             <Image
@@ -74,8 +74,7 @@ export function SiteNav() {
               priority
             />
             <span
-              className="text-base tracking-wide leading-none"
-              style={{ color: 'var(--ks-fg)', fontFamily: 'var(--ks-font-display)' }}
+              className="font-display text-base tracking-wide leading-none text-ks-fg"
             >
               Kayıp Serotonin
             </span>
@@ -87,8 +86,7 @@ export function SiteNav() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-label inline-flex min-h-11 items-center hover:text-[var(--ks-fg)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)]"
-                    style={{ color: 'var(--ks-muted)' }}
+                    className="text-label inline-flex min-h-11 items-center text-ks-muted transition-colors duration-200 hover:text-ks-fg"
                   >
                     {link.label}
                   </Link>
@@ -104,11 +102,11 @@ export function SiteNav() {
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsOpen((v) => !v)}
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[6px] cursor-pointer focus-visible:outline-[var(--ks-accent)]"
+            className="md:hidden flex flex-col justify-center items-center w-11 h-11 gap-[6px] cursor-pointer"
           >
-            <span className={['block w-6 h-px bg-[var(--ks-fg)] transition-transform duration-300', isOpen ? 'translate-y-[7px] rotate-45' : ''].join(' ')} />
-            <span className={['block w-6 h-px bg-[var(--ks-fg)] transition-opacity duration-300', isOpen ? 'opacity-0' : ''].join(' ')} />
-            <span className={['block w-6 h-px bg-[var(--ks-fg)] transition-transform duration-300', isOpen ? '-translate-y-[7px] -rotate-45' : ''].join(' ')} />
+            <span className={['block w-6 h-px bg-ks-fg transition-transform duration-300', isOpen ? 'translate-y-[7px] rotate-45' : ''].join(' ')} />
+            <span className={['block w-6 h-px bg-ks-fg transition-opacity duration-300', isOpen ? 'opacity-0' : ''].join(' ')} />
+            <span className={['block w-6 h-px bg-ks-fg transition-transform duration-300', isOpen ? '-translate-y-[7px] -rotate-45' : ''].join(' ')} />
           </button>
         </nav>
       </header>
@@ -125,7 +123,7 @@ export function SiteNav() {
         aria-label="Navigasyon menüsü"
         aria-modal="true"
         className={[
-          'fixed inset-0 z-[45] bg-[var(--ks-bg)] flex flex-col justify-center duration-300',
+          'fixed inset-0 z-[45] bg-ks-bg flex flex-col justify-center duration-300',
           // Visibility flips instantly on open (so focus can move in) and is
           // transitioned only on close (so the fade-out stays visible).
           isOpen
@@ -143,12 +141,12 @@ export function SiteNav() {
                     returnFocusRef.current = false;
                     setIsOpen(false);
                   }}
-                  className="text-display-md hover:text-[var(--ks-accent)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)]"
+                  className="text-display-md text-ks-fg hover:text-ks-accent-text"
+                  // Staggered entrance; the per-link delay has to be computed.
                   style={{
-                    color: 'var(--ks-fg)',
                     opacity: isOpen ? 1 : 0,
                     transform: isOpen ? 'translateY(0)' : 'translateY(1rem)',
-                    transition: `opacity 200ms ease ${i * 60}ms, transform 200ms ease ${i * 60}ms`,
+                    transition: `color 200ms ease, opacity 200ms ease ${i * 60}ms, transform 200ms ease ${i * 60}ms`,
                   }}
                 >
                   {link.label}

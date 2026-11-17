@@ -102,9 +102,7 @@ export interface SocialLinks {
 
 export interface ArtistInfo {
   name: string;
-  tagline: string;
   description: string;
-  philosophy?: string;
   members: string[];
   email: string;
   logo: string;
