@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects (static export — next.config redirects do not apply).
+# The social impact campaign page was retired; send old links to the home page.
+/social-impact        /  301
+/social-impact/       /  301
+/social-impact.html   /  301

@@ -52,8 +52,7 @@ src/
 │   ├── music/
 │   ├── releases/
 │   │   └── [slug]/
-│   ├── story/
-│   └── social-impact/
+│   └── story/
 │
 ├── components/
 │   ├── layout/
@@ -62,7 +61,6 @@ src/
 │   ├── music/
 │   ├── releases/
 │   ├── story/
-│   ├── social-impact/
 │   ├── footer/
 │   └── ui/
 │
@@ -102,7 +100,6 @@ Hero
 FeaturedRelease
 PlatformLinks
 ProjectStatement
-ImpactSection
 SiteFooter
 
 Avoid components such as:
@@ -142,7 +139,6 @@ Example:
 
 src/data/artist.ts
 src/data/releases.ts
-src/data/social-impact.ts
 
 Components consume typed data.
 

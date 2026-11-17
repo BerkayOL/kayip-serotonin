@@ -9,7 +9,6 @@ import { SerotoninMeter } from '@/components/ui/SerotoninMeter';
 const navLinks = [
   { href: '/music', label: 'Müzik' },
   { href: '/story', label: 'Hikaye' },
-  { href: '/social-impact', label: 'Sosyal Etki' },
   { href: '/press', label: 'Basın' },
   { href: '/contact', label: 'İletişim' },
 ];

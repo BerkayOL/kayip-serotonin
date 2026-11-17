@@ -106,31 +106,14 @@ Source: [official analytics/platform]
 
 6. Social Impact / Donation Commitment
 
-The project has discussed a commitment to donate:
+STATUS: RETIRED (removed from the website on 2026-11-17)
 
-50% of net artist revenue
+The donation campaign and the /social-impact page were removed from the website.
 
-for a defined campaign period.
+Do not publish any donation percentage, campaign period, beneficiary or
+revenue-sharing statement anywhere on the site.
 
-The campaign period discussed is:
-
-20 August 2026 – 20 February 2027
-
-Important:
-
-This must be represented accurately.
-
-The exact beneficiary institution must be confirmed before publication.
-
-Do not call it an official partnership unless there is a formal partnership.
-
-Do not imply endorsement by the beneficiary.
-
-Do not claim funds were donated before donation/reporting has actually occurred.
-
-The calculation basis must be described accurately.
-
-Any public copy should be reviewed before production.
+/social-impact permanently redirects to the home page (public/_redirects, firebase.json).
 
 7. Artist Story
 

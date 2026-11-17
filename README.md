@@ -212,10 +212,7 @@ src/
 │   │   └── [slug]/
 │   │       └── page.tsx
 │   │
-│   ├── story/
-│   │   └── page.tsx
-│   │
-│   └── social-impact/
+│   └── story/
 │       └── page.tsx
 │
 ├── components/
@@ -225,14 +222,12 @@ src/
 │   ├── music/
 │   ├── releases/
 │   ├── story/
-│   ├── social-impact/
 │   ├── footer/
 │   └── ui/
 │
 ├── data/
 │   ├── artist.ts
-│   ├── releases.ts
-│   └── social-impact.ts
+│   └── releases.ts
 │
 ├── lib/
 │   ├── utils.ts
@@ -264,7 +259,6 @@ Potential routes:
  /music
  /releases/[slug]
  /story
- /social-impact
 ```
 
 Do not build every possible page immediately.
@@ -299,8 +293,6 @@ What is Kayıp Serotonin?
 The story / philosophy
 ↓
 Selected release or content
-↓
-Social impact / transparency
 ↓
 Social channels
 ↓
@@ -399,23 +391,7 @@ Content belongs in data/configuration.
 
 # 13. Social Impact Section
 
-The project has a public social-impact / donation commitment.
-
-This section must be:
-
-- transparent
-- factual
-- visually serious
-- easy to understand
-- never manipulative
-
-Do not exaggerate.
-
-Do not imply an official partnership unless one actually exists.
-
-Do not use charity imagery merely for emotional manipulation.
-
-The exact wording and institution details should be treated as content/configuration and confirmed before publishing.
+Retired. The donation campaign and its `/social-impact` page were removed from the site on 2026-11-17 (see `docs/CONTENT.md` §6). Do not reintroduce donation or revenue-sharing claims.
 
 ---
 
@@ -841,7 +817,6 @@ Add:
 
 - music/release pages
 - story
-- social impact
 - footer/social links
 
 ### Phase 4 — Polish

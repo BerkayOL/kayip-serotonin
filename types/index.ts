@@ -54,14 +54,3 @@ export interface ArtistInfo {
   logoAlt: string;
   social: SocialLinks;
 }
-
-export interface ImpactCampaign {
-  percentage: number;
-  period: {
-    start: string;
-    end: string;
-  };
-  beneficiary: string | null; // null = unconfirmed
-  description: string;
-  basis: string;
-}

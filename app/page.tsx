@@ -3,7 +3,6 @@ import { Hero } from '@/components/hero/Hero';
 import { ReleaseSection } from '@/components/releases/ReleaseSection';
 import { ReleaseLyrics } from '@/components/releases/ReleaseLyrics';
 import { ProjectStatement } from '@/components/story/ProjectStatement';
-import { ImpactSection } from '@/components/social-impact/ImpactSection';
 import { SocialFollow } from '@/components/social/SocialFollow';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { generatePageMetadata } from '@/lib/metadata';
@@ -22,7 +21,6 @@ export default function HomePage() {
       <ReleaseSection />
       <ReleaseLyrics />
       <ProjectStatement />
-      <ImpactSection />
       <SocialFollow />
     </>
   );
