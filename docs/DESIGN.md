@@ -281,9 +281,7 @@ It should communicate:
 
 Kayıp Serotonin
 
-and:
-
-Sınırları Aştın
+and the featured release (currently Yan Etkiler; see featuredRelease in data/releases/index.ts).
 
 The hero should contain a clear path to listening.
 
@@ -506,3 +504,36 @@ new editorial modules
 However, the underlying identity should remain recognizable.
 
 The website should feel like one project, not a collection of unrelated microsites.
+21. Implemented System (Yan Etkiler release)
+
+Tokens (app/globals.css)
+
+--ks-subtle is 58% bone on black (5.4:1). Use it for labels and metadata; never go lower.
+
+--ks-accent (#a35252) is for lines, dots and fills only. Accent-coloured text uses --ks-accent-text (#c47a70, 5.9:1).
+
+Release accent
+
+Each release may define theme.accent / theme.accentText in its data, derived from its artwork. ReleaseThemeScope exposes them as --release-accent / --release-accent-text (Tailwind: bg-release-accent, text-release-accent-text). Outside a release scope they fall back to the brand accent.
+
+Yan Etkiler uses oxide red sampled from the cover: #a8442e (marks) and #c96f57 (text).
+
+Typography
+
+text-display-hero: album title on the home page.
+
+text-label-wide: widely tracked caps (0.42em), echoing the lettering on the Yan Etkiler cover. Used for the artist name above release titles and for track position ("02 / 04").
+
+Each track's identity comes from its title and its signature lyric line, not from separate artwork. The album has a single cover.
+
+Layout
+
+EditorialSection is the standard section: a narrow label column (sticky on desktop) beside the content. PageHeader is the standard header for secondary pages.
+
+Motion
+
+animate-reveal: one short top-down wipe for the main cover of a page. It starts 60% visible so the LCP image paints immediately. Entrance motion otherwise uses animate-fade-up / animate-fade-in with the existing delay utilities. All of it collapses under prefers-reduced-motion.
+
+Lyrics
+
+Plain lyrics are set in the display face, two columns from md, with a hanging indent so wrapped lines read as continuations. Annotated lyrics (with notes) are buttons that expand the note.

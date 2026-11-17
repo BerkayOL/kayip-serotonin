@@ -26,15 +26,37 @@ The project may use AI-assisted production/vocals.
 
 Do not make exaggerated claims about technology.
 
-2. Current Release
+2. Releases
 
-Title
+2a. Yan Etkiler — STATUS: CONFIRMED by the artists (2026-11-17)
 
-Sınırları Aştın
+Type: Album, 4 tracks.
+
+Release date: 4 December 2026.
+
+Track order and titles:
+1. Birbirimize Denk Geldik (master file / metadata is named "Yanlış Zamana Denk Geldik"; the artists confirmed "Birbirimize Denk Geldik")
+2. Yıldızları Romantikleştirmeyin
+3. Ateşte Piştik
+4. Cennet Sana
+
+Durations (measured from the masters): 2:36, 5:12, 3:07, 2:30 — total 13:25. Re-check against distributor metadata before release.
+
+Cover: one album cover for all four tracks (a 2×2 composition; source file "KAPAK BU.png"). There is no per-track artwork.
+
+Lyrics: taken from the lyrics embedded in the masters' metadata, with production prompts in [brackets] removed (data/releases/yan-etkiler-lyrics.ts).
+
+Platform URLs: none yet. Add them only after each platform has published the album (RELEASE_CHECKLIST.md).
+
+Credits: not confirmed — do not display.
+
+Editorial copy (description, about, signature lines, epigraph) is written from the lyrics and must be approved by the artists before release.
+
+2b. Sınırları Aştın
 
 Type
 
-Single.
+Single (the project's first release).
 
 Release Year
 
