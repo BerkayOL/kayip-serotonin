@@ -5,9 +5,9 @@ import { ExternalLink } from '@/components/ui/ExternalLink';
 
 const footerLinks = [
   { href: '/music', label: 'Müzik' },
-  { href: '/story', label: 'Hikaye' },
+  { href: '/story', label: 'Hikâye' },
   { href: '/press', label: 'Basın Kiti (EPK)' },
-  { href: '/contact', label: 'İletişim & İş Birliği' },
+  { href: '/contact', label: 'İletişim' },
 ];
 
 const socialPlatforms = [
@@ -23,6 +23,7 @@ export function SiteFooter() {
 
   return (
     <footer
+      id="site-footer"
       role="contentinfo"
       className="border-t border-[var(--ks-border)] mt-auto bg-[var(--ks-bg)]"
     >
@@ -66,7 +67,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
+                    className="inline-flex min-h-6 items-center text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
                     style={{ color: 'var(--ks-muted)' }}
                   >
                     {link.label}
@@ -90,8 +91,7 @@ export function SiteFooter() {
                     <li key={key}>
                       <ExternalLink
                         href={href}
-                        aria-label={`${label}'da takip et`}
-                        className="text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
+                        className="inline-flex min-h-6 items-center text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
                         style={{ color: 'var(--ks-muted)' }}
                         showIndicator
                       >

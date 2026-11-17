@@ -1,115 +1,57 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { releases } from '@/data/releases';
+import { DiscographyEntry } from '@/components/releases/DiscographyEntry';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { releases } from '@/data/releases';
 import { generatePageMetadata } from '@/lib/metadata';
+import { hasTrackPages, releaseTypeLabel } from '@/lib/releases';
+import { albumSchema, breadcrumbSchema, musicGroupSchema } from '@/lib/structured-data';
+import type { ReleaseType } from '@/types';
 
 export const metadata: Metadata = generatePageMetadata({
   title: 'Müzik',
-  description: 'Kayıp Serotonin\'in tüm yayınları — single, EP ve albümler.',
+  description: `Kayıp Serotonin diskografisi: ${releases
+    .map((release) => `${release.title} (${releaseTypeLabel(release.type)})`)
+    .join(', ')}.`,
   path: '/music',
 });
 
+const SECTIONS: { type: ReleaseType; heading: string }[] = [
+  { type: 'album', heading: 'Albümler' },
+  { type: 'ep', heading: "EP'ler" },
+  { type: 'single', heading: "Single'lar" },
+];
+
 export default function MusicPage() {
+  const sections = SECTIONS.map((section) => ({
+    ...section,
+    releases: releases.filter((release) => release.type === section.type),
+  })).filter((section) => section.releases.length > 0);
+
   return (
-    <div className="pt-32 pb-20">
-      <JsonLd type="musicGroup" pagePath="/music" pageTitle="Müzik" />
-      {/* Page header */}
-      <div className="ks-container mb-16 md:mb-24">
-        <div className="flex flex-col gap-4 border-b border-[var(--ks-border)] pb-10">
-          <span className="text-label" style={{ color: 'var(--ks-subtle)' }}>
-            Diskografi
-          </span>
-          <h1
-            className="text-display-lg"
-            style={{ color: 'var(--ks-fg)', fontFamily: 'var(--ks-font-display)' }}
-          >
-            Müzik
-          </h1>
-        </div>
-      </div>
+    <div className="pb-24">
+      <JsonLd
+        data={[
+          musicGroupSchema(),
+          ...releases.filter(hasTrackPages).map(albumSchema),
+          breadcrumbSchema([{ name: 'Müzik', path: '/music' }]),
+        ]}
+      />
+      <PageHeader eyebrow="Diskografi" title="Müzik" />
 
-      {/* Release list */}
-      <div className="ks-container">
-        {releases.length === 0 ? (
-          <p className="text-meta" style={{ color: 'var(--ks-muted)' }}>
-            Henüz yayın yok.
-          </p>
-        ) : (
-          <ul className="list-none m-0 p-0 flex flex-col gap-0">
-            {releases.map((release, i) => (
-              <li key={release.slug}>
-                <Link
-                  href={`/releases/${release.slug}`}
-                  className="group flex flex-col gap-6 md:flex-row md:items-center md:gap-10 py-10 border-b border-[var(--ks-border)] hover:bg-[var(--ks-surface)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)] px-4 -mx-4 rounded"
-                >
-                  {/* Index number */}
-                  <span
-                    className="text-label hidden md:block tabular-nums w-8 shrink-0"
-                    style={{ color: 'var(--ks-subtle)' }}
-                    aria-hidden="true"
-                  >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-
-                  {/* Artwork thumbnail */}
-                  <div
-                    className="relative w-20 h-20 shrink-0 overflow-hidden"
-                    style={{ background: 'var(--ks-surface-raised)' }}
-                  >
-                    {release.artwork ? (
-                      <Image
-                        src={release.artwork}
-                        alt={release.artworkAlt}
-                        fill
-                        sizes="80px"
-                        className="object-cover"
-                      />
-                    ) : null}
-                  </div>
-
-                  {/* Metadata */}
-                  <div className="flex flex-col gap-1 flex-1 min-w-0">
-                    <span
-                      className="text-label capitalize"
-                      style={{ color: 'var(--ks-subtle)' }}
-                    >
-                      {release.type === 'single' ? 'Single' : release.type === 'ep' ? 'EP' : 'Albüm'}
-                      {release.releaseDate && <> &mdash; {release.releaseDate}</>}
-                    </span>
-                    <h2
-                      className="text-display-md truncate"
-                      style={{
-                        color: 'var(--ks-fg)',
-                        fontFamily: 'var(--ks-font-display)',
-                      }}
-                    >
-                      {release.title}
-                    </h2>
-                  </div>
-
-                  {/* CTA */}
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span
-                      className="text-label transition-colors duration-200"
-                      style={{ color: 'var(--ks-subtle)' }}
-                    >
-                      Detay
-                    </span>
-                    <span
-                      className="transition-transform duration-200 group-hover:translate-x-1"
-                      style={{ color: 'var(--ks-subtle)' }}
-                      aria-hidden="true"
-                    >
-                      →
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="ks-container flex flex-col gap-20">
+        {sections.map((section, sectionIndex) => (
+          <section key={section.type} aria-labelledby={`${section.type}-heading`} className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-16">
+            <h2 id={`${section.type}-heading`} className="text-label m-0 text-ks-subtle md:col-span-3">
+              {section.heading}
+            </h2>
+            <div className="md:col-span-9">
+              {section.releases.map((release, index) => (
+                <DiscographyEntry key={release.slug} release={release} priority={sectionIndex === 0 && index === 0} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

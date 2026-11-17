@@ -1,3 +1,5 @@
+import type { PlatformKey } from '@/lib/platforms';
+
 /**
  * Platform icon SVGs — minimal, monochrome, editorial
  * All icons use currentColor to inherit text color
@@ -88,29 +90,10 @@ export function TidalIcon({ className = '' }: IconProps) {
   );
 }
 
-export type PlatformKey = 'spotify' | 'appleMusic' | 'youtubeMusic' | 'youtube' | 'tidal';
-
 export const platformIcons: Record<PlatformKey, React.FC<IconProps>> = {
   spotify:      SpotifyIcon,
   appleMusic:   AppleMusicIcon,
   youtubeMusic: YouTubeMusicIcon,
   youtube:      YouTubeIcon,
   tidal:        TidalIcon,
-};
-
-export const platformLabels: Record<PlatformKey, string> = {
-  spotify:      'Spotify',
-  appleMusic:   'Apple Music',
-  youtubeMusic: 'YouTube Music',
-  youtube:      'YouTube',
-  tidal:        'TIDAL',
-};
-
-/** Brand accent colors on hover */
-export const platformHoverColors: Record<PlatformKey, string> = {
-  spotify:      '#1DB954',
-  appleMusic:   '#fc3c44',
-  youtubeMusic: '#FF0000',
-  youtube:      '#FF0000',
-  tidal:        '#00FFFF',
 };

@@ -9,12 +9,16 @@
   --ks-surface-raised:  #1c1717;
   --ks-fg:              #ede5db;
   --ks-muted:           rgba(232, 221, 208, 0.72);
-  --ks-subtle:          rgba(232, 221, 208, 0.48);
+  --ks-subtle:          rgba(232, 221, 208, 0.58); /* ≥ 4.5:1 on bg and surfaces */
   --ks-border:          rgba(232, 221, 208, 0.14);
   --ks-border-strong:   rgba(232, 221, 208, 0.30);
   --ks-accent:          #a35252;
   --ks-accent-muted:    rgba(163, 82, 82, 0.18);
+  --ks-accent-text:     #c47a70; /* accent as text: 5.9:1 on bg */
   --ks-accent-fg:       #e8ddd0;
+  /* Per-release accent; release pages override these from release data. */
+  --release-accent:      var(--ks-accent);
+  --release-accent-text: var(--ks-accent-text);
   --ks-font-display:    var(--font-dm-serif), 'Georgia', serif;
   --ks-font-ui:         var(--font-dm-sans), system-ui, sans-serif;
   --ks-space-xs:   0.25rem;
@@ -45,6 +49,9 @@
   --color-ks-accent:        var(--ks-accent);
   --color-ks-accent-muted:  var(--ks-accent-muted);
   --color-ks-accent-fg:     var(--ks-accent-fg);
+  --color-ks-accent-text:   var(--ks-accent-text);
+  --color-release-accent:      var(--release-accent);
+  --color-release-accent-text: var(--release-accent-text);
   --font-display: var(--ks-font-display);
   --font-ui:      var(--ks-font-ui);
   --font-sans:    var(--font-dm-sans);
@@ -60,6 +67,8 @@
 }
 
 html {
+  /* Keep focused/anchored content clear of the fixed header (and player). */
+  scroll-padding-top: 5rem;
   background-color: var(--ks-bg);
   color: var(--ks-fg);
   font-family: var(--ks-font-ui);
@@ -68,6 +77,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+html[data-player='open'] {
+  scroll-padding-bottom: 9rem;
 }
 
 body {
@@ -118,6 +131,24 @@ body {
   font-family: var(--ks-font-ui);
 }
 
+/* Widely tracked caps, echoing the lettering on the Yan Etkiler cover. */
+.text-label-wide {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-family: var(--ks-font-ui);
+}
+
+.text-display-hero {
+  font-size: clamp(3.5rem, 12.5vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  font-family: var(--ks-font-display);
+  font-weight: 400;
+}
+
 .text-meta {
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -140,8 +171,8 @@ body {
   left: 1rem;
   z-index: 9999;
   padding: 0.5rem 1rem;
-  background: var(--ks-accent);
-  color: var(--ks-accent-fg);
+  background: var(--ks-fg); /* 15.7:1 */
+  color: var(--ks-bg);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -279,6 +310,17 @@ body {
   animation: ks-fade-in var(--ks-duration) var(--ks-ease-out) both;
 }
 
+/* Artwork reveal: a short top-down wipe, used once per page for the main
+   cover. It starts 60% visible so the cover (the LCP element) paints at once. */
+@keyframes ks-reveal {
+  0%   { clip-path: inset(0 0 40% 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+
+.animate-reveal {
+  animation: ks-reveal 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
@@ -319,11 +361,21 @@ body {
 }
 
 /* ─────────────────────────────────────────────────────────────────
+   Range input (player progress)
+   ───────────────────────────────────────────────────────────────── */
+.ks-range {
+  height: 1.5rem; /* comfortable touch target around a thin track */
+  background: transparent;
+  accent-color: var(--ks-fg);
+  cursor: pointer;
+}
+
+/* ─────────────────────────────────────────────────────────────────
    Selection
    ───────────────────────────────────────────────────────────────── */
 ::selection {
-  background: var(--ks-accent);
-  color: var(--ks-accent-fg);
+  background: var(--ks-fg);
+  color: var(--ks-bg);
 }
 
 /* ─────────────────────────────────────────────────────────────────

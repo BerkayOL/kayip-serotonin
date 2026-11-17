@@ -1,20 +1,40 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { artist } from '@/data/artist';
-import { SerotoninMeter } from '@/components/ui/SerotoninMeter';
 
 const navLinks = [
   { href: '/music', label: 'Müzik' },
-  { href: '/story', label: 'Hikaye' },
+  { href: '/story', label: 'Hikâye' },
   { href: '/press', label: 'Basın' },
   { href: '/contact', label: 'İletişim' },
 ];
 
+/** Page regions made inert while the full-screen mobile menu is open. */
+const BACKGROUND_REGION_IDS = ['main-content', 'site-footer', 'audio-player'];
+
 export function SiteNav() {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef(false);
+
+  // Modal behaviour: focus moves into the menu, the page behind it is inert,
+  // and focus returns to the toggle on close (not after following a link).
+  useEffect(() => {
+    const regions = BACKGROUND_REGION_IDS.map((id) => document.getElementById(id));
+    regions.forEach((region) => region?.toggleAttribute('inert', isOpen));
+    if (isOpen) {
+      returnFocusRef.current = true;
+      menuRef.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+    } else if (returnFocusRef.current) {
+      returnFocusRef.current = false;
+      toggleRef.current?.focus();
+    }
+    return () => regions.forEach((region) => region?.removeAttribute('inert'));
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -62,13 +82,12 @@ export function SiteNav() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            <SerotoninMeter />
             <ul className="flex items-center gap-6 list-none m-0 p-0">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-label hover:text-[var(--ks-fg)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)]"
+                    className="text-label inline-flex min-h-11 items-center hover:text-[var(--ks-fg)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)]"
                     style={{ color: 'var(--ks-muted)' }}
                   >
                     {link.label}
@@ -79,6 +98,7 @@ export function SiteNav() {
           </div>
 
           <button
+            ref={toggleRef}
             type="button"
             aria-label={isOpen ? 'Menüyü kapat' : 'Menüyü aç'}
             aria-expanded={isOpen}
@@ -100,14 +120,17 @@ export function SiteNav() {
           Screen readers correctly handle visibility:hidden on aria-modal dialogs. */}
       <div
         id="mobile-menu"
+        ref={menuRef}
         role="dialog"
         aria-label="Navigasyon menüsü"
         aria-modal="true"
         className={[
-          'fixed inset-0 z-40 bg-[var(--ks-bg)] flex flex-col justify-center transition-[opacity,visibility] duration-300',
+          'fixed inset-0 z-[45] bg-[var(--ks-bg)] flex flex-col justify-center duration-300',
+          // Visibility flips instantly on open (so focus can move in) and is
+          // transitioned only on close (so the fade-out stays visible).
           isOpen
-            ? 'opacity-100 visible pointer-events-auto'
-            : 'opacity-0 invisible pointer-events-none',
+            ? 'opacity-100 visible pointer-events-auto transition-opacity'
+            : 'opacity-0 invisible pointer-events-none transition-[opacity,visibility]',
         ].join(' ')}
       >
         <nav className="ks-container">
@@ -116,7 +139,10 @@ export function SiteNav() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    returnFocusRef.current = false;
+                    setIsOpen(false);
+                  }}
                   className="text-display-md hover:text-[var(--ks-accent)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)]"
                   style={{
                     color: 'var(--ks-fg)',
