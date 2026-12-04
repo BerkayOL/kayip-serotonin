@@ -3,25 +3,27 @@ import { DM_Serif_Display, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteNav } from '@/components/layout/SiteNav';
 import { SiteFooter } from '@/components/layout/SiteFooter';
-import { AudioPlayer } from '@/components/music/AudioPlayer';
+import { PlayerBar } from '@/components/music/PlayerBar';
+import { PlayerProvider } from '@/components/music/PlayerProvider';
+import { BRAND_COLORS } from '@/lib/brand';
 import { siteMetadata } from '@/lib/metadata';
 
 const dmSerifDisplay = DM_Serif_Display({
   variable: '--font-dm-serif',
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   weight: '400',
   display: 'swap',
 });
 
 const dmSans = DM_Sans({
   variable: '--font-dm-sans',
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   weight: ['300', '400', '500'],
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0d0b0b',
+  themeColor: BRAND_COLORS.background,
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -29,7 +31,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: siteMetadata.name,
+    default: `${siteMetadata.name} — Bağımsız Müzik Projesi`,
     template: `%s — ${siteMetadata.name}`,
   },
   description: siteMetadata.description,
@@ -71,12 +73,14 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           İçeriğe geç
         </a>
-        <SiteNav />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <AudioPlayer />
-        <SiteFooter />
+        <PlayerProvider>
+          <SiteNav />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <PlayerBar />
+          <SiteFooter />
+        </PlayerProvider>
       </body>
     </html>
   );

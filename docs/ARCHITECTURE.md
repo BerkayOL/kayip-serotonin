@@ -419,3 +419,32 @@ more performant
 easier for future contributors/AI agents to understand
 
 Do not optimize for cleverness.
+24. Current Implementation Notes
+
+Releases
+
+data/releases/ holds one file per release plus index.ts (releases, featuredRelease, getRelease, getTrack). A release always has tracks; a single is a release with one track. Release-level logic lives in lib/releases.ts.
+
+Routes: /releases/[slug] renders AlbumView (several tracks) or SingleView (one track). /releases/[slug]/[track] exists only for multi-track releases. Both export generateStaticParams and dynamicParams = false.
+
+Audio
+
+One <audio> element, owned by components/music/PlayerProvider.tsx in the root layout. Components start playback through usePlayerActions().
+
+Layers: player-state.ts (pure reducer: queue, status, time) → playback-controller.ts (all playback decisions against an AudioLike interface; state updates synchronously, so rapid clicks and OS media keys never act on stale state) → PlayerProvider.tsx (thin React shell and contexts). The controller is unit-tested with a fake audio element in tests/playback-controller.test.ts.
+
+Playback always starts inside a user gesture; nothing autoplays. A finished preview only advances to the next track if the visitor still wants playback (not after pausing or scrubbing to the end). Previews are short files under public/audio/<release>/; a full-length file (the released single) is capped by preview.playableSeconds.
+
+Never place album masters in public/. scripts/make-album-assets.mjs builds previews and artwork from local masters.
+
+SEO
+
+lib/metadata.ts generatePageMetadata (the root layout title template appends the site name; do not append it again). Release and track routes have their own opengraph-image and pass hasRouteImage: true. Structured data is built by pure functions in lib/structured-data.ts and rendered as one @graph by components/seo/JsonLd.tsx.
+
+Static export on Cloudflare Pages
+
+public/_headers and public/_redirects are the hosting configuration; next.config headers() do not apply to a static export. Generated opengraph-image files have no extension, so _headers declares their Content-Type.
+
+Tests
+
+npm test runs Node's built-in test runner on tests/*.test.ts with no extra dependencies (tests/register-alias.mjs resolves the @/ alias). Pure modules, data integrity and release-safety checks belong there.

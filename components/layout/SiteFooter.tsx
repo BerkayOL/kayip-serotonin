@@ -5,9 +5,9 @@ import { ExternalLink } from '@/components/ui/ExternalLink';
 
 const footerLinks = [
   { href: '/music', label: 'Müzik' },
-  { href: '/story', label: 'Hikaye' },
+  { href: '/story', label: 'Hikâye' },
   { href: '/press', label: 'Basın Kiti (EPK)' },
-  { href: '/contact', label: 'İletişim & İş Birliği' },
+  { href: '/contact', label: 'İletişim' },
 ];
 
 const socialPlatforms = [
@@ -23,8 +23,9 @@ export function SiteFooter() {
 
   return (
     <footer
+      id="site-footer"
       role="contentinfo"
-      className="border-t border-[var(--ks-border)] mt-auto bg-[var(--ks-bg)]"
+      className="border-t border-ks-border mt-auto bg-ks-bg"
     >
       <div className="ks-container pt-12 pb-28 sm:pb-32">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
@@ -32,7 +33,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3">
             <Link
               href="/"
-              className="flex items-center gap-3 w-fit group focus-visible:outline-[var(--ks-accent)]"
+              className="flex items-center gap-3 w-fit group"
               aria-label="Kayıp Serotonin — Ana sayfaya git"
             >
               <Image
@@ -43,13 +44,12 @@ export function SiteFooter() {
                 className="opacity-80 group-hover:opacity-100 transition-opacity duration-200"
               />
               <span
-                className="text-base tracking-wide"
-                style={{ color: 'var(--ks-fg)', fontFamily: 'var(--ks-font-display)' }}
+                className="text-base tracking-wide font-display text-ks-fg"
               >
                 Kayıp Serotonin
               </span>
             </Link>
-            <p className="text-meta max-w-[280px]" style={{ color: 'var(--ks-subtle)' }}>
+            <p className="text-meta max-w-[280px] text-ks-subtle">
               Berkay Ay &amp; Halim Parlak
               <br />
               Bağımsız müzik projesi.
@@ -58,7 +58,7 @@ export function SiteFooter() {
 
           {/* Navigation */}
           <nav aria-label="Footer navigasyon">
-            <span className="text-label block mb-3" style={{ color: 'var(--ks-subtle)' }}>
+            <span className="text-label block mb-3 text-ks-subtle">
               Menü
             </span>
             <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
@@ -66,8 +66,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
-                    style={{ color: 'var(--ks-muted)' }}
+                    className="inline-flex min-h-6 items-center text-sm text-ks-muted transition-colors duration-200 hover:text-ks-fg"
                   >
                     {link.label}
                   </Link>
@@ -79,7 +78,7 @@ export function SiteFooter() {
           {/* Social */}
           {Object.values(artist.social).some(Boolean) && (
             <nav aria-label="Sosyal medya linkleri">
-              <span className="text-label block mb-3" style={{ color: 'var(--ks-subtle)' }}>
+              <span className="text-label block mb-3 text-ks-subtle">
                 Bağlantılar
               </span>
               <ul className="list-none m-0 p-0 flex flex-col gap-2.5">
@@ -90,9 +89,7 @@ export function SiteFooter() {
                     <li key={key}>
                       <ExternalLink
                         href={href}
-                        aria-label={`${label}'da takip et`}
-                        className="text-sm transition-colors duration-200 hover:text-[var(--ks-fg)] focus-visible:outline-[var(--ks-accent)]"
-                        style={{ color: 'var(--ks-muted)' }}
+                        className="inline-flex min-h-6 items-center text-sm text-ks-muted transition-colors duration-200 hover:text-ks-fg"
                         showIndicator
                       >
                         {label}
@@ -106,11 +103,11 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-[var(--ks-border)] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-meta" style={{ color: 'var(--ks-subtle)' }}>
+        <div className="mt-12 pt-6 border-t border-ks-border flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-meta text-ks-subtle">
             © {currentYear} Kayıp Serotonin. Tüm hakları saklıdır.
           </p>
-          <p className="text-meta" style={{ color: 'var(--ks-subtle)' }}>
+          <p className="text-meta text-ks-subtle">
             Teknoloji ve duygunun kesişimi.
           </p>
         </div>

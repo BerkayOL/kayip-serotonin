@@ -26,15 +26,43 @@ The project may use AI-assisted production/vocals.
 
 Do not make exaggerated claims about technology.
 
-2. Current Release
+2. Releases
 
-Title
+2a. Yan Etkiler — STATUS: CONFIRMED by the artists (2026-11-17)
 
-Sınırları Aştın
+Type: EP, 4 tracks (as listed by Apple Music and YouTube Music; confirmed by the artists on 2026-12-04).
+
+Release date: 4 December 2026.
+
+Track order and titles:
+1. Birbirimize Denk Geldik (master file / metadata is named "Yanlış Zamana Denk Geldik"; the artists confirmed "Birbirimize Denk Geldik")
+2. Yıldızları Romantikleştirmeyin
+3. Ateşte Piştik
+4. Cennet Sana
+
+Durations (measured from the masters): 2:36, 5:12, 3:07, 2:30 — total 13:25. Re-check against distributor metadata before release.
+
+Cover: one cover for all four tracks, a single image (source file "Kayip_Serotonin_Yan_Etkiler_3000x3000.jpg", replaced the earlier 2×2 "KAPAK BU.png" on 2026-12-04). There is no per-track artwork.
+
+Lyrics: taken from the lyrics embedded in the masters' metadata, with production prompts in [brackets] removed (data/releases/yan-etkiler-lyrics.ts).
+
+Platform URLs (supplied by the artists and verified on 2026-12-04):
+Spotify: https://open.spotify.com/album/4tgrgPPk6XnOfbjDGa4kpQ
+Apple Music: https://music.apple.com/tr/album/yan-etkiler-ep/6839581865
+YouTube Music: https://music.youtube.com/playlist?list=OLAK5uy_lXaVPJ_56Q_s3tjdGmdQBSfZOrVbdwHzw
+YouTube: https://www.youtube.com/watch?v=r_7YA2Vmc9M&list=OLAK5uy_kmYIVQ7SnznEyMQ0DyAls9ezqvIq_-7e4
+
+TIDAL: not used. TIDAL is removing AI-assisted releases, so it is excluded from the site for all releases.
+
+Credits: not confirmed — do not display.
+
+Editorial copy (description, about, signature lines, epigraph) is written from the lyrics and must be approved by the artists before release.
+
+2b. Sınırları Aştın
 
 Type
 
-Single.
+Single (the project's first release).
 
 Release Year
 
@@ -62,8 +90,7 @@ https://music.youtube.com/watch?v=9SgmFspXhbM&si=lFzbKMpwUdkVUak1
 Apple Music
 https://music.apple.com/tr/song/sınırları-aştın/6803368744
 
-TIDAL
-https://tidal.com/track/554229616/u
+TIDAL: removed from the site on 2026-12-04 (the platform is removing AI-assisted releases).
 
 Deezer: Not available — excluded from platform list.
 
@@ -216,7 +243,6 @@ type Release = {
     appleMusic?: string;
     youtubeMusic?: string;
     deezer?: string;
-    tidal?: string;
   };
 };
 

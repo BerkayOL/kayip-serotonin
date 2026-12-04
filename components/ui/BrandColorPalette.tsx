@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useTransientMessage } from './useTransientMessage';
 
 const brandColors = [
   { hex: '#0D0B0B', name: 'Gece Karası', use: 'Arka Plan', textColor: 'text-white' },
@@ -10,12 +10,22 @@ const brandColors = [
 ];
 
 export function BrandColorPalette() {
-  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  // Message is "<hex>:<outcome>" so only the clicked swatch shows feedback.
+  const [feedback, setFeedback] = useTransientMessage();
 
-  const copyToClipboard = (hex: string) => {
-    navigator.clipboard.writeText(hex).catch(() => {});
-    setCopiedHex(hex);
-    setTimeout(() => setCopiedHex(null), 2000);
+  const copyToClipboard = async (hex: string) => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setFeedback(`${hex}:ok`);
+    } catch {
+      setFeedback(`${hex}:failed`);
+    }
+  };
+
+  const swatchLabel = (hex: string) => {
+    if (feedback === `${hex}:ok`) return '✓ Kopyalandı';
+    if (feedback === `${hex}:failed`) return 'Kopyalanamadı';
+    return hex;
   };
 
   return (
@@ -33,13 +43,13 @@ export function BrandColorPalette() {
             style={{ backgroundColor: color.hex }}
           />
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-medium" style={{ color: 'var(--ks-fg)', fontFamily: 'var(--ks-font-ui)' }}>
+            <span className="text-xs font-medium text-ks-fg">
               {color.name}
             </span>
-            <span className="text-xs font-mono" style={{ color: 'var(--ks-subtle)' }}>
-              {copiedHex === color.hex ? '✓ Kopyalandı' : color.hex}
+            <span className="text-xs tabular-nums text-ks-subtle" aria-live="polite">
+              {swatchLabel(color.hex)}
             </span>
-            <span className="text-[0.6875rem]" style={{ color: 'var(--ks-subtle)' }}>
+            <span className="text-[0.6875rem] text-ks-subtle">
               {color.use}
             </span>
           </div>

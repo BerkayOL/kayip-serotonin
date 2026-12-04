@@ -1,108 +1,53 @@
+import { EditorialSection } from '@/components/ui/EditorialSection';
 import { ExternalLink } from '@/components/ui/ExternalLink';
-import {
-  platformIcons,
-  platformLabels,
-  type PlatformKey,
-} from '@/components/ui/PlatformIcon';
+import { platformIcons } from '@/components/ui/PlatformIcon';
+import { availablePlatformLinks } from '@/lib/platforms';
 import type { ReleaseLinks } from '@/types';
-
-const platformOrder: PlatformKey[] = [
-  'spotify',
-  'appleMusic',
-  'youtubeMusic',
-  'youtube',
-  'tidal',
-];
 
 interface PlatformLinksProps {
   links: ReleaseLinks;
-  releaseTitle: string;
+  /** What is being listened to, for link names, e.g. "Yan Etkiler". */
+  subject: string;
 }
 
-// P4 Fix: removed useState hover state from each PlatformRow.
-// Pure CSS group hover -- zero JS state updates on mouse events.
-function PlatformRow({
-  platformKey,
-  href,
-  releaseTitle,
-}: {
-  platformKey: PlatformKey;
-  href?: string;
-  releaseTitle: string;
-}) {
-  const Icon = platformIcons[platformKey];
-  const label = platformLabels[platformKey];
-
-  if (href) {
-    return (
-      <ExternalLink
-        href={href}
-        aria-label={`${releaseTitle} — ${label}'da dinle (yeni sekmede açılır)`}
-        className="group flex items-center justify-between gap-4 py-4 border-b border-[var(--ks-border)] transition-colors duration-200 focus-visible:outline-[var(--ks-accent)] cursor-pointer"
-      >
-        <div className="flex items-center gap-3">
-          <span className="transition-colors duration-200" style={{ color: 'var(--ks-muted)' }}>
-            <Icon />
-          </span>
-          <span
-            className="text-sm font-medium tracking-wide transition-colors duration-200 group-hover:text-[var(--ks-fg)]"
-            style={{ color: 'var(--ks-muted)', fontFamily: 'var(--ks-font-ui)' }}
-          >
-            {label}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="text-label transition-colors duration-200" style={{ color: 'var(--ks-subtle)' }}>
-            Dinle
-          </span>
-          <span
-            className="text-xs transition-transform duration-200 group-hover:translate-x-0.5"
-            style={{ color: 'var(--ks-subtle)' }}
-            aria-hidden="true"
-          >
-            {'↗'}
-          </span>
-        </div>
-      </ExternalLink>
-    );
-  }
+/** "Dinle" section with real platform links; renders nothing when there are none. */
+export function PlatformLinksSection({ links, subject }: PlatformLinksProps) {
+  const platforms = availablePlatformLinks(links);
+  if (platforms.length === 0) return null;
 
   return (
-    <div
-      className="flex items-center justify-between gap-4 py-4 border-b border-[var(--ks-border)] opacity-35"
-      aria-label={`${label} — yakında`}
-      title={`${label} yakında eklenecek`}
-    >
-      <div className="flex items-center gap-3">
-        <span style={{ color: 'var(--ks-subtle)' }}><Icon /></span>
-        <span
-          className="text-sm font-medium tracking-wide"
-          style={{ color: 'var(--ks-subtle)', fontFamily: 'var(--ks-font-ui)' }}
-        >
-          {label}
-        </span>
-      </div>
-      <span className="text-label" style={{ color: 'var(--ks-subtle)' }}>Yakında</span>
-    </div>
+    <EditorialSection id="listen" label="Dinle">
+      <ul className="m-0 flex list-none flex-col p-0">
+        {platforms.map(({ key, label, href }) => {
+          const Icon = platformIcons[key];
+          return (
+            <li key={key}>
+              <ExternalLink
+                href={href}
+                aria-label={`${label} — ${subject} dinle (yeni sekmede açılır)`}
+                className="group flex min-h-14 items-center justify-between gap-4 border-b border-ks-border py-4"
+              >
+                <span className="flex items-center gap-3 text-ks-muted transition-colors duration-200 group-hover:text-ks-fg">
+                  <Icon />
+                  <span className="text-sm font-medium tracking-wide">{label}</span>
+                </span>
+                <span className="flex items-center gap-2 text-ks-subtle">
+                  <span className="text-label">Dinle</span>
+                  <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+              </ExternalLink>
+            </li>
+          );
+        })}
+      </ul>
+    </EditorialSection>
   );
 }
 
-export function PlatformLinks({ links, releaseTitle }: PlatformLinksProps) {
-  return (
-    <div className="flex flex-col">
-      <span className="text-label mb-4" style={{ color: 'var(--ks-subtle)' }}>
-        Platformlar
-      </span>
-      <div className="flex flex-col">
-        {platformOrder.map((key) => (
-          <PlatformRow
-            key={key}
-            platformKey={key}
-            href={links[key]}
-            releaseTitle={releaseTitle}
-          />
-        ))}
-      </div>
-    </div>
-  );
+/** One quiet line under the actions while no platform has published yet. */
+export function PlatformLinksPending({ links }: { links: ReleaseLinks }) {
+  if (availablePlatformLinks(links).length > 0) return null;
+  return <p className="m-0 text-meta text-ks-subtle">Dinleme bağlantıları, platformlar yayını açtığında eklenecek.</p>;
 }

@@ -38,7 +38,7 @@ The website's job is to turn an interested visitor into someone who understands 
 
 ## Current Release
 
-**Sınırları Aştın**
+**Yan Etkiler** (EP, 4 tracks, 4 December 2026). Earlier release: **Sınırları Aştın** (first single).
 
 The project is an independent music project using AI-assisted music production/vocals.
 
@@ -282,7 +282,7 @@ OPENING
 ↓
 Kayıp Serotonin identity
 ↓
-Current release: Sınırları Aştın
+Current release: Yan Etkiler (featured release from data)
 ↓
 Listen / platform links
 ↓
@@ -319,9 +319,9 @@ The hero should feature:
 
 **Kayıp Serotonin**
 
-and the current release:
+and the current release (`featuredRelease` in `data/releases/index.ts`):
 
-**Sınırları Aştın**
+**Yan Etkiler**
 
 The CTA should prioritize listening.
 
@@ -378,7 +378,6 @@ type Release = {
     appleMusic?: string;
     youtubeMusic?: string;
     deezer?: string;
-    tidal?: string;
   };
 };
 ```
