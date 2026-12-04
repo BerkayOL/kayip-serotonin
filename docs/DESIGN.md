@@ -516,7 +516,7 @@ Release accent
 
 Each release may define theme.accent / theme.accentText in its data, derived from its artwork. ReleaseThemeScope exposes them as --release-accent / --release-accent-text (Tailwind: bg-release-accent, text-release-accent-text). Outside a release scope they fall back to the brand accent.
 
-Yan Etkiler uses oxide red sampled from the cover: #a8442e (marks) and #c96f57 (text).
+Yan Etkiler uses the crimson of the curtain on its cover (#631a17), lifted for contrast: #b23a3f (marks, 3.3:1) and #c9666a (text, 5.2:1).
 
 Typography
 

@@ -3,7 +3,7 @@ import { formatReleaseDate } from '@/lib/format';
 import { hasTrackPages, releaseDurationSeconds, releaseTypeLabel } from '@/lib/releases';
 import type { Release } from '@/types';
 
-/** "Albüm · 4 parça · 13:25 · 4 Aralık 2026" */
+/** "EP · 4 parça · 13:25 · 4 Aralık 2026" */
 export function ReleaseMeta({ release, className = '' }: { release: Release; className?: string }) {
   const totalSeconds = releaseDurationSeconds(release);
   const isMultiTrack = hasTrackPages(release);

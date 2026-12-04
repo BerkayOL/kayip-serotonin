@@ -3,14 +3,13 @@ import type { ReleaseLinks } from '@/types';
 export type PlatformKey = keyof ReleaseLinks;
 
 /** Display order of listening platforms. */
-const PLATFORM_ORDER: readonly PlatformKey[] = ['spotify', 'appleMusic', 'youtubeMusic', 'youtube', 'tidal'];
+const PLATFORM_ORDER: readonly PlatformKey[] = ['spotify', 'appleMusic', 'youtubeMusic', 'youtube'];
 
 const PLATFORM_LABELS: Record<PlatformKey, string> = {
   spotify: 'Spotify',
   appleMusic: 'Apple Music',
   youtubeMusic: 'YouTube Music',
   youtube: 'YouTube',
-  tidal: 'TIDAL',
 };
 
 interface PlatformLink {

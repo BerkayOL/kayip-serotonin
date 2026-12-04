@@ -14,7 +14,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const AUDIO_OUT = path.join(ROOT, 'public', 'audio', 'yan-etkiler');
 const ARTWORK_OUT = path.join(ROOT, 'public', 'artwork');
-const COVER_MASTER = 'KAPAK BU.png';
+const COVER_MASTER = 'Kayip_Serotonin_Yan_Etkiler_3000x3000.jpg';
 
 const PREVIEW_SECONDS = 30;
 const FADE_IN_SECONDS = 0.6;
@@ -30,7 +30,7 @@ const PREVIEWS = [
 ];
 
 const ARTWORK = [
-  { output: 'yan-etkiler.jpg', size: 1254 },
+  { output: 'yan-etkiler.jpg', size: 1600 },
   { output: 'yan-etkiler-480.jpg', size: 480 },
 ];
 

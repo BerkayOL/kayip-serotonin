@@ -12,7 +12,7 @@ import { artist } from '@/data/artist';
 import { featuredRelease, firstSingle } from '@/data/releases';
 import { formatDuration, formatReleaseDate, formatTrackNumber } from '@/lib/format';
 import { generatePageMetadata } from '@/lib/metadata';
-import { releaseDurationSeconds, releasePath, releaseTypeLabel } from '@/lib/releases';
+import { releaseDurationSeconds, releasePath, releaseTypeLabel, releaseTypeNoun } from '@/lib/releases';
 import { breadcrumbSchema } from '@/lib/structured-data';
 
 export const metadata: Metadata = generatePageMetadata({
@@ -24,11 +24,11 @@ export const metadata: Metadata = generatePageMetadata({
 const album = featuredRelease;
 const albumDate = album.releaseDate ? ` (${formatReleaseDate(album.releaseDate)})` : '';
 
-const pressBio = `${artist.description} Diskografimizde ilk single “${firstSingle.title}” ve ${album.tracks.length} parçalık albüm “${album.title}”${albumDate} yer alıyor.`;
+const pressBio = `${artist.description} Diskografimizde ilk single “${firstSingle.title}” ve ${album.tracks.length} parçalık ${releaseTypeNoun(album.type)} “${album.title}”${albumDate} yer alıyor.`;
 
 const facts = [
   { label: 'Kurucular', value: artist.members.join(' & ') },
-  { label: `Son ${releaseTypeLabel(album.type).toLocaleLowerCase('tr-TR')}`, value: album.title },
+  { label: 'Son yayın', value: `${album.title} (${releaseTypeLabel(album.type)})` },
   { label: 'Yayın tarihi', value: album.releaseDate ? formatReleaseDate(album.releaseDate) : '—' },
   { label: 'Süre', value: `${album.tracks.length} parça · ${formatDuration(releaseDurationSeconds(album))}` },
 ];
@@ -39,7 +39,7 @@ export default function PressPage() {
       <JsonLd data={[breadcrumbSchema([{ name: 'Basın Kiti', path: '/press' }])]} />
       <PageHeader eyebrow="Electronic Press Kit" title="Basın Kiti">
         <p className="m-0 max-w-[60ch] text-base text-ks-muted">
-          Biyografi, albüm bilgileri ve kullanıma hazır görseller.
+          Biyografi, yayın bilgileri ve kullanıma hazır görseller.
         </p>
       </PageHeader>
 
@@ -74,7 +74,7 @@ export default function PressPage() {
               ))}
             </ol>
             <Link href={releasePath(album)} className="text-label inline-flex min-h-11 w-fit items-center gap-2 text-ks-muted hover:text-ks-fg">
-              Albüm sayfası <span aria-hidden="true">→</span>
+              {releaseTypeLabel(album.type)} sayfası <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

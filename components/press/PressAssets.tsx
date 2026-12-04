@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { artist } from '@/data/artist';
 import { releases } from '@/data/releases';
-import { releaseTypeLabel } from '@/lib/releases';
+import { releaseTypeNoun } from '@/lib/releases';
 
 interface PressAsset {
   name: string;
@@ -26,7 +26,7 @@ const assets: PressAsset[] = [
     contain: true,
   },
   ...releases.map((release) => ({
-    name: `${release.title} — ${releaseTypeLabel(release.type).toLocaleLowerCase('tr-TR')} kapağı`,
+    name: `${release.title} — ${releaseTypeNoun(release.type)} kapağı`,
     spec: `${fileExtension(release.artwork.src)} · ${release.artwork.width}×${release.artwork.height} px`,
     previewSrc: release.artwork.thumbnailSrc ?? release.artwork.src,
     href: release.artwork.src,

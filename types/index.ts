@@ -10,7 +10,6 @@ export interface ReleaseLinks {
   appleMusic?: string;
   youtubeMusic?: string;
   youtube?: string;
-  tidal?: string;
 }
 
 export interface LyricLine {

@@ -11,6 +11,17 @@ export function releaseTypeLabel(type: ReleaseType): string {
   return RELEASE_TYPE_LABELS[type];
 }
 
+const RELEASE_TYPE_NOUNS: Record<ReleaseType, string> = {
+  single: 'single',
+  ep: 'EP',
+  album: 'albüm',
+};
+
+/** The type as written mid-sentence ("4 parçalık EP", "ilk single"). */
+export function releaseTypeNoun(type: ReleaseType): string {
+  return RELEASE_TYPE_NOUNS[type];
+}
+
 /** A release with more than one track gets its own page per track. */
 export function hasTrackPages(release: Release): boolean {
   return release.tracks.length > 1;

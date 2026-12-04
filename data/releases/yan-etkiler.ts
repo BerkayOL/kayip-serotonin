@@ -7,24 +7,23 @@ import {
 } from './yan-etkiler-lyrics';
 
 // Facts confirmed by the artists: title, track order, release date and cover.
-// Durations come from the album masters. Platform links are added on release
-// day once each platform has published the album (see RELEASE_CHECKLIST.md).
+// Durations come from the masters. Released as an EP (4 tracks).
 const PREVIEW_SECONDS = 30;
 
 export const yanEtkiler: Release = {
   slug: 'yan-etkiler',
   title: 'Yan Etkiler',
-  type: 'album',
+  type: 'ep',
   releaseDate: '2026-12-04',
   artwork: {
     src: '/artwork/yan-etkiler.jpg',
     thumbnailSrc: '/artwork/yan-etkiler-480.jpg',
-    alt: 'Yan Etkiler albüm kapağı: dört kareden oluşan bir kompozisyon. Beton bir çatının kenarında oturan bir figür ve kuşlar; buğulu bir camın ardında bir yüz; kırmızı bir perdeyle örtülmüş beton bir kule; kırmızı yaprakların düştüğü bir kül tablası.',
-    width: 1254,
-    height: 1254,
+    alt: 'Yan Etkiler kapağı: gün batımında beton bir yapının kenarında oturan bir figür ve uçan kuşlar; yapının üzerinden ıslak zemine kırmızı kadife bir perde dökülüyor. Üstte “Kayıp Serotonin — Yan Etkiler” yazısı.',
+    width: 1600,
+    height: 1600,
   },
   // Track titles are appended where needed (releaseSummary), not repeated here.
-  description: "Kayıp Serotonin'in dört parçalık albümü Yan Etkiler.",
+  description: "Kayıp Serotonin'in dört parçalık EP'si Yan Etkiler.",
   about: [
     'Yan Etkiler dört parçadan oluşuyor: aynı hikâyeye düşüp aynı sona varamayan iki insan, parlarken yanında olup ışıklar sönünce eksilenler, ateşte pişerken gölgede kalanlar ve kilit vurulmuş bir kalp.',
     "Ateşte Piştik'teki “Son diye çizdiğiniz o sınırları aştık.” dizesi, ilk single Sınırları Aştın'ın adını yeniden anıyor.",
@@ -35,10 +34,17 @@ export const yanEtkiler: Release = {
     text: 'Sen beyazdın, ben siyah; yan yana griydik\nNe aydınlığa vardık, ne karanlıktan çıktık',
     trackSlug: 'birbirimize-denk-geldik',
   },
-  links: {},
+  // Verified on each platform on release day (2026-12-04).
+  links: {
+    spotify: 'https://open.spotify.com/album/4tgrgPPk6XnOfbjDGa4kpQ',
+    appleMusic: 'https://music.apple.com/tr/album/yan-etkiler-ep/6839581865',
+    youtubeMusic: 'https://music.youtube.com/playlist?list=OLAK5uy_lXaVPJ_56Q_s3tjdGmdQBSfZOrVbdwHzw',
+    youtube: 'https://www.youtube.com/watch?v=r_7YA2Vmc9M&list=OLAK5uy_kmYIVQ7SnznEyMQ0DyAls9ezqvIq_-7e4',
+  },
+  // Crimson sampled from the curtain on the cover (#631a17), lifted for contrast.
   theme: {
-    accent: '#a8442e',
-    accentText: '#c96f57',
+    accent: '#b23a3f',
+    accentText: '#c9666a',
   },
   tracks: [
     {

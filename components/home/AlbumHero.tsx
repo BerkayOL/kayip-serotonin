@@ -3,7 +3,7 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { ReleaseArtwork } from '@/components/releases/ReleaseArtwork';
 import { ReleaseMeta } from '@/components/releases/ReleaseMeta';
 import { artist } from '@/data/artist';
-import { releasePath, toPlayableQueue } from '@/lib/releases';
+import { releasePath, releaseTypeLabel, toPlayableQueue } from '@/lib/releases';
 import type { Release } from '@/types';
 
 /**
@@ -42,10 +42,16 @@ export function AlbumHero({ release }: { release: Release }) {
 
         <div className="animate-fade-up anim-delay-500 flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:col-start-1 lg:row-start-3">
           {queue.length > 0 && (
-            <PlayButton queue={queue} matchQueue subject={`${release.title} albümü`} label="Albümü önizle" variant="primary" />
+            <PlayButton
+              queue={queue}
+              matchQueue
+              subject={`${release.title} ${releaseTypeLabel(release.type)}`}
+              label="Tümünü önizle"
+              variant="primary"
+            />
           )}
           <Link href={releasePath(release)} className="ks-btn ks-btn-outline min-h-11 justify-center">
-            Albüm sayfası
+            {releaseTypeLabel(release.type)} sayfası
             <span aria-hidden="true">→</span>
           </Link>
         </div>

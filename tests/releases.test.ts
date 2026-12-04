@@ -10,6 +10,7 @@ import {
   releaseDurationSeconds,
   releaseSummary,
   releaseTypeLabel,
+  releaseTypeNoun,
   toPlayableQueue,
   toPlayableTrack,
   trackPath,
@@ -28,6 +29,8 @@ const single = requireRelease('sinirlariastin');
 describe('release helpers', () => {
   it('labels release types', () => {
     assert.equal(releaseTypeLabel('album'), 'Albüm');
+    assert.equal(releaseTypeNoun('ep'), 'EP');
+    assert.equal(releaseTypeNoun('single'), 'single');
     assert.equal(releaseTypeLabel('single'), 'Single');
     assert.equal(releaseTypeLabel('ep'), 'EP');
   });
@@ -80,7 +83,7 @@ describe('release summaries and titles', () => {
   it('appends the track list to an album summary', () => {
     assert.equal(
       releaseSummary(album),
-      "Kayıp Serotonin'in dört parçalık albümü Yan Etkiler. Parçalar: Birbirimize Denk Geldik, Yıldızları Romantikleştirmeyin, Ateşte Piştik ve Cennet Sana.",
+      "Kayıp Serotonin'in dört parçalık EP'si Yan Etkiler. Parçalar: Birbirimize Denk Geldik, Yıldızları Romantikleştirmeyin, Ateşte Piştik ve Cennet Sana.",
     );
     assert.equal(releaseSummary(single), single.description);
   });

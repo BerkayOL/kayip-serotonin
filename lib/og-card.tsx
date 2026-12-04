@@ -30,7 +30,7 @@ async function artworkDataUrl(publicPath: string): Promise<string> {
   return `data:${type};base64,${file.toString('base64')}`;
 }
 
-/** "Albüm · 4 parça · 4 Aralık 2026" or "Single". */
+/** "EP · 4 parça · 4 Aralık 2026" or "Single". */
 function releaseCaption(release: Release): string {
   const parts = [releaseTypeLabel(release.type)];
   if (hasTrackPages(release)) parts.push(`${release.tracks.length} parça`);

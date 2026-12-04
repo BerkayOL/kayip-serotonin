@@ -24,7 +24,6 @@ export const sinirlariAstin: Release = {
     appleMusic: 'https://music.apple.com/tr/song/s%C4%B1n%C4%B1rlar%C4%B1-a%C5%9Ft%C4%B1n/6803368744',
     youtubeMusic: 'https://music.youtube.com/watch?v=9SgmFspXhbM&si=lFzbKMpwUdkVUak1',
     youtube: 'https://www.youtube.com/watch?v=9SgmFspXhbM',
-    tidal: 'https://tidal.com/track/554229616/u',
   },
   tracks: [
     {

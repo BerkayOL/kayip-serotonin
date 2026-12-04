@@ -18,7 +18,6 @@ const KNOWN_PLATFORM_HOSTS = new Set([
   'music.apple.com',
   'music.youtube.com',
   'www.youtube.com',
-  'tidal.com',
   'www.instagram.com',
   'www.tiktok.com',
 ]);

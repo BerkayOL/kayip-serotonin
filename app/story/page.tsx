@@ -4,7 +4,7 @@ import { ReleaseTimeline } from '@/components/story/ReleaseTimeline';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { artist } from '@/data/artist';
 import { featuredRelease, firstSingle } from '@/data/releases';
-import { releaseTypeLabel } from '@/lib/releases';
+import { releaseTypeNoun } from '@/lib/releases';
 import { generatePageMetadata } from '@/lib/metadata';
 import { breadcrumbSchema, musicGroupSchema } from '@/lib/structured-data';
 
@@ -26,7 +26,7 @@ const CHAPTERS = [
   },
   {
     label: '03 — Yolculuk',
-    text: `İlk single “${firstSingle.title}” ile başlayan yolculuk, ${featuredRelease.tracks.length} parçalık ${releaseTypeLabel(featuredRelease.type).toLocaleLowerCase('tr-TR')} “${featuredRelease.title}” ile devam ediyor.`,
+    text: `İlk single “${firstSingle.title}” ile başlayan yolculuk, ${featuredRelease.tracks.length} parçalık ${releaseTypeNoun(featuredRelease.type)} “${featuredRelease.title}” ile devam ediyor.`,
   },
 ] as const;
 

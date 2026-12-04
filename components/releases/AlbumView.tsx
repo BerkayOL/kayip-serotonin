@@ -2,7 +2,7 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShareActions } from '@/components/share/ShareActions';
 import { EditorialSection } from '@/components/ui/EditorialSection';
-import { toPlayableQueue } from '@/lib/releases';
+import { releaseTypeLabel, toPlayableQueue } from '@/lib/releases';
 import { albumSchema, releaseBreadcrumbs } from '@/lib/structured-data';
 import type { Release } from '@/types';
 import { PlatformLinksSection } from './PlatformLinks';
@@ -31,8 +31,8 @@ export function AlbumView({ release }: { release: Release }) {
               <PlayButton
                 queue={queue}
                 matchQueue
-                subject={`${release.title} albümü`}
-                label="Albümü önizle"
+                subject={`${release.title} ${releaseTypeLabel(release.type)}`}
+                label="Tümünü önizle"
                 variant="primary"
                 className="col-span-2"
               />

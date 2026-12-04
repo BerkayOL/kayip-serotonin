@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { releases } from '@/data/releases';
 import { formatReleaseDate } from '@/lib/format';
-import { releasePath, releaseTypeLabel } from '@/lib/releases';
+import { releasePath, releaseTypeLabel, releaseTypeNoun } from '@/lib/releases';
 import { ReleaseArtwork } from '@/components/releases/ReleaseArtwork';
 
 /** The project's releases, oldest first. Dates appear only when confirmed. */
@@ -20,7 +20,7 @@ export function ReleaseTimeline() {
                 {release.releaseDate
                   ? `${releaseTypeLabel(release.type)} · ${formatReleaseDate(release.releaseDate)}`
                   : index === 0
-                    ? `İlk ${releaseTypeLabel(release.type).toLocaleLowerCase('tr-TR')}`
+                    ? `İlk ${releaseTypeNoun(release.type)}`
                     : releaseTypeLabel(release.type)}
               </span>
               <Link

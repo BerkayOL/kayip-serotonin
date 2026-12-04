@@ -74,26 +74,9 @@ function YouTubeIcon({ className = '' }: IconProps) {
   );
 }
 
-/** TIDAL — overlapping diamond/chevron rows (their iconic mark) */
-function TidalIcon({ className = '' }: IconProps) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M12.004 3.56L8.337 7.225 4.671 3.56 1 7.229 4.671 10.9l3.666-3.671 3.667 3.671 3.667-3.671L16.337 10.9 20 7.229l-3.663-3.669-3.663 3.669-3.666-3.669-.004.001zM8.337 13.1L4.671 9.43 1 13.1l3.671 3.67 3.666-3.67 3.667 3.67 3.667-3.67-3.667-3.67L8.337 13.1zm7.996 0l-3.663 3.67L16.337 20.44 20 16.77l-3.667-3.67z" />
-    </svg>
-  );
-}
-
 export const platformIcons: Record<PlatformKey, React.FC<IconProps>> = {
   spotify:      SpotifyIcon,
   appleMusic:   AppleMusicIcon,
   youtubeMusic: YouTubeMusicIcon,
   youtube:      YouTubeIcon,
-  tidal:        TidalIcon,
 };

@@ -10,7 +10,7 @@ Yayın komutu yalnızca sanatçılar tarafından verilir.
 | Yayınlanacak branch | `feature/yan-etkiler-2026-12-04` (yalnızca yerel, upstream yok) |
 | Production | Cloudflare Pages → GitHub `origin/main` otomatik build |
 | Push koruması | `.git/hooks/pre-push` (yerel): albüm branch'ini, albüm dosyası içeren push'ları ve albümden/parçalardan söz eden **her** yeni commit'i (merge dahil) engeller. `--no-verify` bu korumayı atlar; kullanma. |
-| Master dosyalar | Depo kökündeki 4 MP3 + `KAPAK BU.png` — `.git/info/exclude` ile Git dışında, `public/` içine kopyalanmaz |
+| Master dosyalar | Depo kökündeki 4 MP3 + `Kayip_Serotonin_Yan_Etkiler_3000x3000.jpg` (güncel kapak) — `.git/info/exclude` ile Git dışında, `public/` içine kopyalanmaz |
 | Web dosyaları | `public/audio/yan-etkiler/*.m4a` (30 sn önizleme), `public/artwork/yan-etkiler*.jpg` |
 
 Önizlemeleri ve kapağı yeniden üretmek için: `node scripts/make-album-assets.mjs` (ffmpeg gerekir).
@@ -29,11 +29,11 @@ Yayın komutu yalnızca sanatçılar tarafından verilir.
   Değiştirmek için `scripts/make-album-assets.mjs` içindeki `startSeconds` değerlerini düzenleyip betiği çalıştır.
 - [ ] **Metinleri onayla** (`data/releases/yan-etkiler.ts`): albüm açıklaması, iki `about` paragrafı, her parçanın imza dizesi, ana sayfadaki alıntı (`epigraph`). Basın biyografisi `app/press/page.tsx` içinde verilerden üretiliyor.
 - [ ] **Sözler** `data/releases/yan-etkiler-lyrics.ts` dosyasında; masterların metadata'sından alındı, prodüksiyon notları ([köşeli parantez]) çıkarıldı. Son hâliyle karşılaştır.
-- [ ] **Kapak çözünürlüğü:** sitedeki kapak 1254×1254 px (her kare ~627 px). Daha yüksek çözünürlüklü bir master varsa `KAPAK BU.png` ile değiştirip betiği yeniden çalıştır; basın kiti için önerilir.
+- [x] **Kapak:** güncel kapak 3000×3000 master'dan 1600 px ve 480 px web sürümleri olarak üretildi (4 Aralık 2026).
 
 ## 2. Yayın günü (4 Aralık)
 
-1. Platformlar albümü yayınladıktan sonra **gerçek bağlantıları topla ve aç**: Spotify, Apple Music, YouTube Music, YouTube, TIDAL (albüm ve isteğe bağlı olarak parça bağlantıları).
+1. Platformlar albümü yayınladıktan sonra **gerçek bağlantıları topla ve aç**: Spotify, Apple Music, YouTube Music, YouTube (TIDAL kullanılmıyor; isteğe bağlı olarak parça bağlantıları).
 2. Bağlantıları ekle:
    - Albüm: `data/releases/yan-etkiler.ts` → `links: { spotify: '…', appleMusic: '…', … }`
    - Parça (isteğe bağlı): her parçanın `links` alanı. Boş bırakılırsa albüm bağlantıları kullanılır.

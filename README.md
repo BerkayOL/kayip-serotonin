@@ -38,7 +38,7 @@ The website's job is to turn an interested visitor into someone who understands 
 
 ## Current Release
 
-**Yan Etkiler** (album, 4 December 2026). Earlier release: **Sınırları Aştın** (first single).
+**Yan Etkiler** (EP, 4 tracks, 4 December 2026). Earlier release: **Sınırları Aştın** (first single).
 
 The project is an independent music project using AI-assisted music production/vocals.
 
@@ -378,7 +378,6 @@ type Release = {
     appleMusic?: string;
     youtubeMusic?: string;
     deezer?: string;
-    tidal?: string;
   };
 };
 ```

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { formatTrackNumber } from '@/lib/format';
-import { adjacentTracks, releasePath, trackPath } from '@/lib/releases';
+import { adjacentTracks, releasePath, releaseTypeLabel, trackPath } from '@/lib/releases';
 import type { Release, Track } from '@/types';
 
 function PagerLink({ href, direction, eyebrow, title }: { href: string; direction: 'previous' | 'next'; eyebrow: string; title: string }) {
@@ -31,12 +31,12 @@ export function TrackPager({ release, track }: { release: Release; track: Track 
         {previous ? (
           <PagerLink href={trackPath(release, previous)} direction="previous" eyebrow={`Önceki · ${formatTrackNumber(previous.number)}`} title={previous.title} />
         ) : (
-          <PagerLink href={releasePath(release)} direction="previous" eyebrow="Albüm" title={release.title} />
+          <PagerLink href={releasePath(release)} direction="previous" eyebrow={releaseTypeLabel(release.type)} title={release.title} />
         )}
         {next ? (
           <PagerLink href={trackPath(release, next)} direction="next" eyebrow={`Sonraki · ${formatTrackNumber(next.number)}`} title={next.title} />
         ) : (
-          <PagerLink href={releasePath(release)} direction="next" eyebrow="Albüm" title={release.title} />
+          <PagerLink href={releasePath(release)} direction="next" eyebrow={releaseTypeLabel(release.type)} title={release.title} />
         )}
       </div>
     </nav>
