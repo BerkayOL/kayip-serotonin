@@ -14,13 +14,13 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: BRAND_COLORS.background,
     icons: [
       {
-        src: '/images/logo.png',
+        src: '/icon.png',
         sizes: '192x192',
         type: 'image/png',
       },
       {
         src: '/images/logo.png',
-        sizes: '512x512',
+        sizes: '384x384',
         type: 'image/png',
       },
     ],
