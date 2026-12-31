@@ -28,8 +28,13 @@ export async function generateMetadata({ params }: TrackPageProps): Promise<Meta
   if (!found) return {};
   const { release, track } = found;
   return generatePageMetadata({
-    title: `${track.title} · ${release.title}`,
-    description: [track.signatureLine && `“${track.signatureLine}”`, `${track.title} — ${artist.name}, ${release.title} (${releaseTypeLabel(release.type)}).`]
+    // "Şarkı Sözleri" is what people type when they look a song up.
+    title: track.lyrics ? `${track.title} Şarkı Sözleri` : `${track.title} · ${release.title}`,
+    description: [
+      track.signatureLine && `“${track.signatureLine}”`,
+      `${track.title} — ${artist.name}, ${release.title} (${releaseTypeLabel(release.type)}).`,
+      track.lyrics ? 'Şarkı sözleri, önizleme ve dinleme bağlantıları.' : 'Önizleme ve dinleme bağlantıları.',
+    ]
       .filter(Boolean)
       .join(' '),
     path: trackPath(release, track),

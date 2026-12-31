@@ -4,7 +4,7 @@ export const sinirlariAstin: Release = {
   slug: 'sinirlariastin',
   title: 'Sınırları Aştın',
   type: 'single',
-  releaseDate: null, // [CONFIRM: release date from distributor metadata]
+  releaseDate: '2026-08-16', // Apple Music catalog (checked 2026-12-31)
   artwork: {
     src: '/artwork/sinirlariastin.jpg',
     alt: 'Sınırları Aştın — Kırık bir camın önünde gece şehrine bakan yalnız bir siluet.',

@@ -47,13 +47,9 @@ export function releaseDurationSeconds(release: Release): number {
   return release.tracks.reduce((total, track) => total + track.durationSeconds, 0);
 }
 
-function hasAnyLink(links: ReleaseLinks): boolean {
-  return Object.values(links).some(Boolean);
-}
-
-/** Track-level links when the platforms list the track, else the release's. */
+/** Per platform: the track's own link when it has one, else the release's. */
 export function listeningLinks(release: Release, track: Track): ReleaseLinks {
-  return hasAnyLink(track.links) ? track.links : release.links;
+  return { ...release.links, ...track.links };
 }
 
 export function adjacentTracks(

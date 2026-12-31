@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: ReleasePageProps): Promise<Me
   const release = getRelease((await params).slug);
   if (!release) return {};
   return generatePageMetadata({
-    title: release.title,
+    title: release.type === 'single' && release.tracks[0]?.lyrics ? `${release.title} Şarkı Sözleri` : release.title,
     description: releaseSummary(release),
     path: releasePath(release),
     type: release.type === 'single' ? 'music.song' : 'music.album',

@@ -9,7 +9,7 @@ import { Duration } from '@/components/ui/Duration';
 import { EditorialSection } from '@/components/ui/EditorialSection';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { artist } from '@/data/artist';
-import { featuredRelease, firstSingle } from '@/data/releases';
+import { featuredRelease, firstSingle, relatedReleases, releases } from '@/data/releases';
 import { formatDuration, formatReleaseDate, formatTrackNumber } from '@/lib/format';
 import { generatePageMetadata } from '@/lib/metadata';
 import { releaseDurationSeconds, releasePath, releaseTypeLabel, releaseTypeNoun } from '@/lib/releases';
@@ -24,13 +24,22 @@ export const metadata: Metadata = generatePageMetadata({
 const album = featuredRelease;
 const albumDate = album.releaseDate ? ` (${formatReleaseDate(album.releaseDate)})` : '';
 
-const pressBio = `${artist.description} Diskografimizde ilk single “${firstSingle.title}” ve ${album.tracks.length} parçalık ${releaseTypeNoun(album.type)} “${album.title}”${albumDate} yer alıyor.`;
+const latest = releases[0];
+// A later release made of other versions of the album's songs, if there is one.
+const variations = relatedReleases(album).find((release) =>
+  release.tracks.some((track) => track.versionOf?.releaseSlug === album.slug),
+);
+const variationsSentence = variations
+  ? ` ve bu şarkıları başka hâllerde yeniden yorumlayan ${releaseTypeNoun(variations.type)} “${variations.title}”${variations.releaseDate ? ` (${formatReleaseDate(variations.releaseDate)})` : ''}`
+  : '';
+
+const pressBio = `${artist.description} Diskografimizde ilk single “${firstSingle.title}”, ${album.tracks.length} parçalık ${releaseTypeNoun(album.type)} “${album.title}”${albumDate}${variationsSentence} yer alıyor.`;
 
 const facts = [
   { label: 'Kurucular', value: artist.members.join(' & ') },
-  { label: 'Son yayın', value: `${album.title} (${releaseTypeLabel(album.type)})` },
-  { label: 'Yayın tarihi', value: album.releaseDate ? formatReleaseDate(album.releaseDate) : '—' },
-  { label: 'Süre', value: `${album.tracks.length} parça · ${formatDuration(releaseDurationSeconds(album))}` },
+  { label: 'Son yayın', value: `${latest.title} (${releaseTypeLabel(latest.type)})` },
+  { label: 'Yayın tarihi', value: latest.releaseDate ? formatReleaseDate(latest.releaseDate) : '—' },
+  { label: 'Süre', value: `${latest.tracks.length} parça · ${formatDuration(releaseDurationSeconds(latest))}` },
 ];
 
 export default function PressPage() {

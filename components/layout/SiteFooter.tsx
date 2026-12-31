@@ -12,6 +12,7 @@ const footerLinks = [
 
 const socialPlatforms = [
   { key: 'spotify' as const, label: 'Spotify' },
+  { key: 'appleMusic' as const, label: 'Apple Music' },
   { key: 'instagram' as const, label: 'Instagram' },
   { key: 'tiktok' as const, label: 'TikTok' },
   { key: 'youtube' as const, label: 'YouTube' },
@@ -37,7 +38,7 @@ export function SiteFooter() {
               aria-label="Kayıp Serotonin — Ana sayfaya git"
             >
               <Image
-                src={artist.logo}
+                src={artist.logoSmall}
                 alt={artist.logoAlt}
                 width={28}
                 height={28}

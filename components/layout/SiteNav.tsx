@@ -66,7 +66,7 @@ export function SiteNav() {
             aria-label="Kayıp Serotonin — Ana sayfaya git"
           >
             <Image
-              src={artist.logo}
+              src={artist.logoSmall}
               alt={artist.logoAlt}
               width={34}
               height={34}

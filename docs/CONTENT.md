@@ -52,6 +52,12 @@ Apple Music: https://music.apple.com/tr/album/yan-etkiler-ep/6839581865
 YouTube Music: https://music.youtube.com/playlist?list=OLAK5uy_lXaVPJ_56Q_s3tjdGmdQBSfZOrVbdwHzw
 YouTube: https://www.youtube.com/watch?v=r_7YA2Vmc9M&list=OLAK5uy_kmYIVQ7SnznEyMQ0DyAls9ezqvIq_-7e4
 
+Per-track Spotify links and official lyric videos (verified 2026-12-31 from the artist's Spotify and YouTube pages):
+Birbirimize Denk Geldik — Spotify track 3QriUWuLdCGGQwdIJkAUYJ
+Yıldızları Romantikleştirmeyin — Spotify track 5EsXZYSpxlMPpvbpbw29Zh
+Ateşte Piştik — Spotify track 1DJAxffIlraNBk6uS5pasc; lyric video https://www.youtube.com/watch?v=5wTZpqy7E8U
+Cennet Sana — Spotify track 0BtXPEPnvzjTk6H8vF5Gw3; lyric video https://www.youtube.com/watch?v=yqJ31mTeOv0
+
 TIDAL: not used. TIDAL is removing AI-assisted releases, so it is excluded from the site for all releases.
 
 Credits: not confirmed — do not display.
@@ -64,15 +70,30 @@ Type
 
 Single (the project's first release).
 
-Release Year
+Release date: 16 August 2026 (Apple Music catalog metadata, checked 2026-12-31).
 
+2c. Yan Etkiler: Başka Bir Hâl — STATUS: supplied by the artists (2026-12-31)
 
+Type: EP, 4 tracks — other versions ("hâller") of three Yan Etkiler songs. Yıldızları Romantikleştirmeyin has no version here.
 
-Exact Release Date
+Release date: 16 December 2026 (Apple Music catalog; "℗ 2026 Mitas Müzik Public").
 
-Use the confirmed distributor/platform metadata before publishing an exact date.
+Track order, titles and the original each one is a version of:
+1. Birbirimize Denk Geldik: Gece (3:07) — of Birbirimize Denk Geldik
+2. Cennet Sana: Son Bir Zafer (3:45) — of Cennet Sana
+3. Ateşte Piştik: Nabız (3:24) — of Ateşte Piştik
+4. Ateşte Piştik: Kül (4:29) — of Ateşte Piştik
 
-Do not infer or fabricate the date.
+Cover: one image for all four tracks (source "yan etkiler başka bir hal/Yan Etkiler.jpg", the Yan Etkiler scene with a navy curtain). Masters stay out of git.
+
+Lyrics: not embedded in these masters — none are shown. Do not copy the originals' lyrics onto these pages.
+
+Platform URLs (verified 2026-12-31):
+Apple Music: https://music.apple.com/tr/album/yan-etkiler-ba%C5%9Fka-bir-h%C3%A2l-ep/6847805530
+YouTube Music: https://music.youtube.com/playlist?list=OLAK5uy_npvB6QbN_Z4OmiQsV7240hY4Oi_4PNA2M
+YouTube: album playlist OLAK5uy_npvB6QbN_Z4OmiQsV7240hY4Oi_4PNA2M
+Spotify tracks: 6nzjGDAuROA14uOt6EUppo, 54TDQAOb1ViH64GnIZGsZe, 1liBxd0eKUNmxpw6N0cMXn, 3oF1YGmo2oyIFPdCNvOlWD
+Spotify album: https://open.spotify.com/album/2VYVGjusFgyvhSEmQRJozT (supplied by the artists 2026-12-31)
 
 3. Streaming Platforms
 
@@ -96,11 +117,13 @@ Deezer: Not available — excluded from platform list.
 
 4. Social Platforms
 
-The following social links are confirmed and active:
+The following links are confirmed and active. Spotify, Apple Music and YouTube point to artist profiles (verified 2026-12-31) so they can serve as the MusicGroup sameAs list:
 
+Spotify (artist): https://open.spotify.com/artist/6BAS19v4kbe5rU5kKn3IDM
+Apple Music (artist): https://music.apple.com/tr/artist/kay%C4%B1p-serotonin/6803368742
+YouTube (channel): https://www.youtube.com/@Kay%C4%B1pSerotonin
 Instagram: https://www.instagram.com/kayipserotonin.music/
 TikTok: https://www.tiktok.com/@kayipserotonin.music
-YouTube: https://www.youtube.com/watch?v=9SgmFspXhbM
 X: [CONFIRM: X/Twitter handle]
 
 5. Current Statistics

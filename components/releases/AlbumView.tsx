@@ -2,10 +2,12 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShareActions } from '@/components/share/ShareActions';
 import { EditorialSection } from '@/components/ui/EditorialSection';
+import { relatedReleases } from '@/data/releases';
 import { releaseTypeLabel, toPlayableQueue } from '@/lib/releases';
 import { albumSchema, releaseBreadcrumbs } from '@/lib/structured-data';
 import type { Release } from '@/types';
 import { PlatformLinksSection } from './PlatformLinks';
+import { ReleaseFeature } from './ReleaseFeature';
 import { ReleaseHeader } from './ReleaseHeader';
 import { ReleaseNotes } from './ReleaseNotes';
 import { ReleaseThemeScope } from './ReleaseThemeScope';
@@ -46,6 +48,14 @@ export function AlbumView({ release }: { release: Release }) {
       </EditorialSection>
       <ReleaseNotes release={release} skipParagraphs={release.about?.[0] ? 1 : 0} />
       <PlatformLinksSection links={release.links} subject={release.title} />
+      {relatedReleases(release).map((related) => (
+        <ReleaseFeature
+          key={related.slug}
+          id={`related-${related.slug}`}
+          release={related}
+          label={release.tracks.some((track) => track.versionOf?.releaseSlug === related.slug) ? 'Orijinal sürümler' : 'Başka hâlleri'}
+        />
+      ))}
     </ReleaseThemeScope>
   );
 }

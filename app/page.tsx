@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SocialFollow } from '@/components/social/SocialFollow';
 import { ProjectStatement } from '@/components/story/ProjectStatement';
 import { EditorialSection } from '@/components/ui/EditorialSection';
-import { featuredRelease, firstSingle } from '@/data/releases';
+import { featuredRelease, firstSingle, relatedReleases } from '@/data/releases';
 import { generatePageMetadata } from '@/lib/metadata';
 import { toPlayableQueue } from '@/lib/releases';
 import { albumSchema, musicGroupSchema, webSiteSchema } from '@/lib/structured-data';
@@ -37,6 +37,9 @@ export default function HomePage() {
         </EditorialSection>
         <ReleaseNotes release={release} skipParagraphs={1} />
       </ReleaseThemeScope>
+      {relatedReleases(release).map((related) => (
+        <ReleaseFeature key={related.slug} id={`related-${related.slug}`} release={related} label="Başka bir hâl" />
+      ))}
       <ReleaseFeature id="first-single" release={firstSingle} label="İlk single" />
       <ProjectStatement />
       <SocialFollow />

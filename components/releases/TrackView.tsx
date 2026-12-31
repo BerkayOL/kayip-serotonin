@@ -3,6 +3,7 @@ import { PlayButton } from '@/components/music/PlayButton';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ShareActions } from '@/components/share/ShareActions';
 import { BackLink } from '@/components/ui/BackLink';
+import { ExternalLink } from '@/components/ui/ExternalLink';
 import { EditorialSection } from '@/components/ui/EditorialSection';
 import { Duration } from '@/components/ui/Duration';
 import {
@@ -20,6 +21,7 @@ import { RELEASE_ACTIONS_CLASS } from './ReleaseHeader';
 import { ReleaseArtwork } from './ReleaseArtwork';
 import { ReleaseThemeScope } from './ReleaseThemeScope';
 import { TrackPager } from './TrackPager';
+import { TrackVersions } from './TrackVersions';
 
 /** Long single words (e.g. "Romantikleştirmeyin") get a smaller scale so they never break. */
 function titleSizeClass(title: string): string {
@@ -90,6 +92,15 @@ export function TrackView({ release, track }: { release: Release; track: Track }
               <ShareActions release={release} track={track} />
             </div>
             <PlatformLinksPending links={listeningLinks(release, track)} />
+            {track.videoUrl && (
+              <ExternalLink
+                href={track.videoUrl}
+                showIndicator
+                className="text-label inline-flex min-h-11 items-center gap-2 self-start text-ks-muted transition-colors duration-200 hover:text-ks-fg"
+              >
+                Videoyu YouTube’da izle <span aria-hidden="true">↗</span>
+              </ExternalLink>
+            )}
           </div>
 
           <Link
@@ -108,6 +119,8 @@ export function TrackView({ release, track }: { release: Release; track: Track }
           <Lyrics stanzas={track.lyrics} />
         </EditorialSection>
       )}
+
+      <TrackVersions release={release} track={track} />
 
       <PlatformLinksSection links={listeningLinks(release, track)} subject={track.title} />
 

@@ -27,7 +27,8 @@ export function ReleaseFeature({ release, label, id }: { release: Release; label
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {queue.length > 0 && <PlayButton queue={queue} subject={release.title} label="Önizle" variant="outline" />}
             <Link href={releasePath(release)} className="text-label inline-flex min-h-11 items-center gap-2 text-ks-muted hover:text-ks-fg">
-              Sözler ve platformlar <span aria-hidden="true">→</span>
+              {release.tracks.some((track) => track.lyrics) ? 'Sözler ve platformlar' : 'Parçalar ve platformlar'}{' '}
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

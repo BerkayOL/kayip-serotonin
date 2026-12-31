@@ -1,5 +1,6 @@
 // schema.org builders. Each returns a graph node; <JsonLd> adds the @context.
 import { artist } from '@/data/artist';
+import { versionOrigin } from '@/data/releases';
 import { toIsoDuration } from '@/lib/format';
 import { lyricsToPlainText } from '@/lib/lyrics';
 import { siteMetadata } from '@/lib/metadata';
@@ -50,7 +51,24 @@ export function musicGroupSchema(): SchemaNode {
   };
 }
 
+/** What the recording is a performance of: the original song for versions, else its own lyrics. */
+function recordingOf(track: Track): SchemaNode | undefined {
+  const origin = versionOrigin(track);
+  if (origin) {
+    return { '@type': 'MusicComposition', name: origin.track.title, url: absolute(trackPath(origin.release, origin.track)) };
+  }
+  if (track.lyrics) {
+    return {
+      '@type': 'MusicComposition',
+      name: track.title,
+      lyrics: { '@type': 'CreativeWork', text: lyricsToPlainText(track.lyrics) },
+    };
+  }
+  return undefined;
+}
+
 export function recordingSchema(release: Release, track: Track): SchemaNode {
+  const composition = recordingOf(track);
   return {
     '@type': 'MusicRecording',
     name: track.title,
@@ -65,13 +83,7 @@ export function recordingSchema(release: Release, track: Track): SchemaNode {
     }),
     ...(release.releaseDate && { datePublished: release.releaseDate }),
     ...(sameAsLinks(release, track).length > 0 && { sameAs: sameAsLinks(release, track) }),
-    ...(track.lyrics && {
-      recordingOf: {
-        '@type': 'MusicComposition',
-        name: track.title,
-        lyrics: { '@type': 'CreativeWork', text: lyricsToPlainText(track.lyrics) },
-      },
-    }),
+    ...(composition && { recordingOf: composition }),
   };
 }
 

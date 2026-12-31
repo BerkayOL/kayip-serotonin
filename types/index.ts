@@ -36,6 +36,15 @@ export interface Track {
   preview?: AudioPreview;
   lyrics?: readonly LyricStanza[];
   links: ReleaseLinks;
+  /** Official video for this track on YouTube (e.g. a lyric video). */
+  videoUrl?: string;
+  /** This track is another version ("başka bir hâl") of an earlier track. */
+  versionOf?: TrackRef;
+}
+
+export interface TrackRef {
+  releaseSlug: string;
+  trackSlug: string;
 }
 
 export interface ReleaseArtwork {
@@ -93,6 +102,7 @@ export interface PlayableTrack {
 
 export interface SocialLinks {
   spotify?: string;
+  appleMusic?: string;
   instagram?: string;
   tiktok?: string;
   youtube?: string;
@@ -105,6 +115,8 @@ export interface ArtistInfo {
   members: string[];
   email: string;
   logo: string;
+  /** Small copy of the logo for the nav and footer (rendered at ~34px). */
+  logoSmall: string;
   logoAlt: string;
   social: SocialLinks;
 }

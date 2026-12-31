@@ -8,12 +8,15 @@ export const artist: ArtistInfo = {
   members: ['Berkay Ay', 'Halim Parlak'],
   email: 'kayipserotonin@gmail.com',
   logo: '/images/logo.png',
+  logoSmall: '/images/logo-96.png',
   logoAlt: 'Kayıp Serotonin — Serotonin molekülü ve dairesel ark logosu',
   social: {
-    spotify: 'https://open.spotify.com/intl-tr/track/6dbjnpu3QlEgg1WIWj059L?si=a3cc5c169ed84ef9',
+    // Artist profiles, not single releases — these also feed MusicGroup.sameAs.
+    spotify: 'https://open.spotify.com/artist/6BAS19v4kbe5rU5kKn3IDM',
+    appleMusic: 'https://music.apple.com/tr/artist/kay%C4%B1p-serotonin/6803368742',
     instagram: 'https://www.instagram.com/kayipserotonin.music/',
     tiktok: 'https://www.tiktok.com/@kayipserotonin.music',
-    youtube: 'https://www.youtube.com/watch?v=9SgmFspXhbM',
+    youtube: 'https://www.youtube.com/@Kay%C4%B1pSerotonin',
     x: undefined, // [CONFIRM: X/Twitter handle]
   },
 };

@@ -55,7 +55,7 @@ export const yanEtkiler: Release = {
       signatureLine: 'Belki doğru kişiydik de yanlış zamana denk geldik',
       preview: { src: '/audio/yan-etkiler/01-birbirimize-denk-geldik.m4a', playableSeconds: PREVIEW_SECONDS },
       lyrics: birbirimizeDenkGeldikLyrics,
-      links: {},
+      links: { spotify: 'https://open.spotify.com/track/3QriUWuLdCGGQwdIJkAUYJ' },
     },
     {
       slug: 'yildizlari-romantiklestirmeyin',
@@ -65,7 +65,7 @@ export const yanEtkiler: Release = {
       signatureLine: 'Onları yıldız yapan karanlığın ta kendisiydi...',
       preview: { src: '/audio/yan-etkiler/02-yildizlari-romantiklestirmeyin.m4a', playableSeconds: PREVIEW_SECONDS },
       lyrics: yildizlariRomantiklestirmeyinLyrics,
-      links: {},
+      links: { spotify: 'https://open.spotify.com/track/5EsXZYSpxlMPpvbpbw29Zh' },
     },
     {
       slug: 'ateste-pistik',
@@ -75,7 +75,8 @@ export const yanEtkiler: Release = {
       signatureLine: 'Biz ateşte piştik, siz gölgede kaldınız!',
       preview: { src: '/audio/yan-etkiler/03-ateste-pistik.m4a', playableSeconds: PREVIEW_SECONDS },
       lyrics: atestePistikLyrics,
-      links: {},
+      links: { spotify: 'https://open.spotify.com/track/1DJAxffIlraNBk6uS5pasc' },
+      videoUrl: 'https://www.youtube.com/watch?v=5wTZpqy7E8U',
     },
     {
       slug: 'cennet-sana',
@@ -85,7 +86,8 @@ export const yanEtkiler: Release = {
       signatureLine: 'Ben kilit vurdum, sen kır ama kırabilirsen, cennet sana',
       preview: { src: '/audio/yan-etkiler/04-cennet-sana.m4a', playableSeconds: PREVIEW_SECONDS },
       lyrics: cennetSanaLyrics,
-      links: {},
+      links: { spotify: 'https://open.spotify.com/track/0BtXPEPnvzjTk6H8vF5Gw3' },
+      videoUrl: 'https://www.youtube.com/watch?v=yqJ31mTeOv0',
     },
   ],
 };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { getRelease, getTrack } from '@/data/releases';
+import { getRelease, getTrack, relatedReleases, releases, resolveTrackRef, versionOrigin, versionsOf } from '@/data/releases';
 import { lyricsToPlainText, toStanzas } from '@/lib/lyrics';
 import { LONG_WORD_THRESHOLD, longestWordLength } from '@/lib/format';
 import {
@@ -59,6 +59,13 @@ describe('release helpers', () => {
     assert.deepEqual(listeningLinks(single, single.tracks[0]), single.links);
   });
 
+  it('prefers a track link per platform and keeps the release link for the rest', () => {
+    const track = album.tracks[0];
+    const links = listeningLinks(album, track);
+    assert.equal(links.spotify, track.links.spotify);
+    assert.equal(links.appleMusic, album.links.appleMusic);
+  });
+
   it('builds the player queue in album order', () => {
     const queue = toPlayableQueue(album);
     assert.deepEqual(
@@ -101,5 +108,40 @@ describe('lyrics helpers', () => {
     const stanzas = toStanzas([['a', 'b'], ['c']]);
     assert.deepEqual(stanzas, [[{ text: 'a' }, { text: 'b' }], [{ text: 'c' }]]);
     assert.equal(lyricsToPlainText(stanzas), 'a\nb\n\nc');
+  });
+});
+
+describe('track versions', () => {
+  const variations = requireRelease('yan-etkiler-baska-bir-hal');
+
+  it('points every version at a track that exists in another release', () => {
+    for (const release of releases) {
+      for (const track of release.tracks) {
+        if (!track.versionOf) continue;
+        const origin = resolveTrackRef(track.versionOf);
+        assert.ok(origin, `${release.slug}/${track.slug} points at a missing track`);
+        assert.notEqual(origin.release.slug, release.slug);
+        assert.equal(origin.track.versionOf, undefined, 'versions point at originals, not at other versions');
+      }
+    }
+  });
+
+  it('finds the original and the other versions of a song', () => {
+    const kul = getTrack(variations, 'ateste-pistik-kul');
+    assert.ok(kul);
+    assert.equal(versionOrigin(kul)?.track.slug, 'ateste-pistik');
+
+    const original = getTrack(album, 'ateste-pistik');
+    assert.ok(original);
+    assert.deepEqual(
+      versionsOf(album, original).map((item) => item.track.slug),
+      ['ateste-pistik-nabiz', 'ateste-pistik-kul'],
+    );
+  });
+
+  it('relates the album and its versions both ways, and leaves the single alone', () => {
+    assert.deepEqual(relatedReleases(album).map((r) => r.slug), ['yan-etkiler-baska-bir-hal']);
+    assert.deepEqual(relatedReleases(variations).map((r) => r.slug), ['yan-etkiler']);
+    assert.deepEqual(relatedReleases(single), []);
   });
 });

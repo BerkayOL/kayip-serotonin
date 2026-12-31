@@ -40,6 +40,15 @@ describe('structured data', () => {
     assert.ok(Array.isArray(singleRecording.sameAs));
   });
 
+  it('records a version as a performance of the original song', () => {
+    const variations = getRelease('yan-etkiler-baska-bir-hal');
+    assert.ok(variations);
+    const recording = recordingSchema(variations, variations.tracks[1]);
+    const composition = recording.recordingOf as { name: string; url: string };
+    assert.equal(composition.name, 'Cennet Sana');
+    assert.match(composition.url, /\/releases\/yan-etkiler\/cennet-sana$/);
+  });
+
   it('starts breadcrumbs at the home page', () => {
     const crumbs = breadcrumbSchema([{ name: 'Müzik', path: '/music' }]) as { itemListElement: { position: number; name: string }[] };
     assert.deepEqual(crumbs.itemListElement.map((item) => [item.position, item.name]), [[1, 'Ana Sayfa'], [2, 'Müzik']]);

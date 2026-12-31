@@ -1,7 +1,6 @@
 import { EditorialSection } from '@/components/ui/EditorialSection';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { artist } from '@/data/artist';
-import { firstSingle } from '@/data/releases';
 
 interface SocialPlatform {
   key: keyof typeof artist.social;
@@ -10,13 +9,12 @@ interface SocialPlatform {
   description: string;
 }
 
-// artist.social.spotify / youtube currently point to the first single, not to
-// profile pages; the descriptions say so rather than promising a full catalogue.
 const SOCIAL_PLATFORMS: SocialPlatform[] = [
+  { key: 'spotify', label: 'Spotify', description: 'Sanatçı profili — takip et' },
+  { key: 'appleMusic', label: 'Apple Music', description: 'Sanatçı profili' },
+  { key: 'youtube', label: 'YouTube', description: 'Kanal — videolar ve lyric videolar' },
   { key: 'instagram', label: 'Instagram', description: 'Görseller ve hikâyeler' },
   { key: 'tiktok', label: 'TikTok', description: 'Kısa videolar' },
-  { key: 'spotify', label: 'Spotify', description: firstSingle.title },
-  { key: 'youtube', label: 'YouTube', description: `${firstSingle.title} videosu` },
   { key: 'x', label: 'X', description: 'Güncellemeler' },
 ];
 

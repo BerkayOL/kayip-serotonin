@@ -150,10 +150,12 @@ describe('release safety', () => {
   });
 
   it('ships album audio only as short previews', () => {
-    const albumAudio = publicAudio.filter((file) => file.includes(`${path.sep}yan-etkiler${path.sep}`));
-    assert.equal(albumAudio.length, 4);
-    for (const file of albumAudio) {
-      assert.ok(statSync(file).size < MAX_PREVIEW_BYTES, `${file} is too large for a preview`);
+    for (const release of releases.filter((r) => r.tracks.length > 1)) {
+      const albumAudio = publicAudio.filter((file) => file.includes(`${path.sep}${release.slug}${path.sep}`));
+      assert.equal(albumAudio.length, release.tracks.length, `${release.slug} should ship one preview per track`);
+      for (const file of albumAudio) {
+        assert.ok(statSync(file).size < MAX_PREVIEW_BYTES, `${file} is too large for a preview`);
+      }
     }
   });
 
